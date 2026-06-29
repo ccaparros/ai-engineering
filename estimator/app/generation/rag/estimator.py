@@ -26,7 +26,7 @@ from app.generation.rag.prompt_builder import build_system_prompt, build_user_me
 from app.generation.rag.query_reformulator import compose_search_text, reformulate_query
 from app.generation.rag.retrieval.pipeline import retrieve
 from app.generation.rag.schemas import Estimate, EstimationQuery
-from app.generation.rag.validation import check_coherence, validate_citations
+from app.generation.rag.validation import check_coherence, log_citation_report, validate_citations, verify_citations
 
 log = structlog.get_logger()
 
@@ -213,14 +213,20 @@ async def estimate_from_transcript(
         estimate = await generate_estimate(context_block, structured_query=query)
 
     # 6. Validate citations; one corrective retry on fabricated ids.
+    citation_report = verify_citations(estimate, kept)
+    log_citation_report(citation_report, request_id=request_id)
     fabricated = validate_citations(estimate, kept)
     if fabricated:
         feedback = (
             f"your previous response cited invalid source ids: {fabricated}. "
-            "Only cite ids that appear in the <sources> block."
+            "Only cite chunk ids that appear in the <sources> block. "
+            "Copy evidence verbatim from the source. Mark lines without support "
+            "as grounded=false with engineer_days=0."
         )
         with log_stage("citation_retry", request_id, fabricated=fabricated):
             estimate = await _generate(context_block, query, feedback=feedback)
+        citation_report = verify_citations(estimate, kept)
+        log_citation_report(citation_report, request_id=request_id)
         if validate_citations(estimate, kept):
             log.warning("citations_unrepaired", request_id=request_id)
             estimate = estimate.model_copy(update={"confidence": "low"})

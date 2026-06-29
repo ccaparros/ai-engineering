@@ -64,6 +64,10 @@ dev = [
     "ruff>=0.5",
     "fakeredis>=2.20",
     "deepeval>=1.0",
+    # Session 11 — RAGAS generation evaluation
+    "ragas>=0.2",
+    # RAGAS 0.4.3 breaks on langchain-community>=0.4.2 (VertexAI path removed).
+    "langchain-community>=0.3,<0.4.2",
 ]
 
 [tool.ruff]

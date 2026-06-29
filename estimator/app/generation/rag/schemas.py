@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 # Closed universe of client sectors present in the sample dataset. Kept as a
 # Literal so a typo or an unexpected sector fails validation loudly instead of
@@ -207,11 +207,25 @@ class RetrievalResult(BaseModel):
 
 
 class SourceCitation(BaseModel):
-    """A reference from the estimate back to a retrieved chunk."""
+    """Aggregate citation at estimate level (legacy summary; line-level uses SourceReference)."""
 
     source_id: int = Field(description="DB id of the cited chunk (a RetrievedChunk.id).")
     relevance: Relevance
     used_for: str = Field(description="What this source contributed to the estimate.")
+
+
+class SourceReference(BaseModel):
+    """Verifiable line-level citation back to a retrieved chunk."""
+
+    chunk_id: str = Field(
+        description="Id of the retrieved chunk supporting this line (matches <source id=…>).",
+    )
+    document_id: str = Field(
+        description="Historical budget id the chunk belongs to (e.g. BUD-2024-001).",
+    )
+    evidence: str = Field(
+        description="Verbatim span or figure copied from the source that backs the line.",
+    )
 
 
 class Assumption(BaseModel):
@@ -225,9 +239,10 @@ class Assumption(BaseModel):
 class TaskItem(BaseModel):
     """One concrete engineering task inside a functional module, in engineer-days.
 
-    ``sources`` cite the historical chunk(s) the task was derived from; a task
-    with no historical analog is left uncited and should surface as an
-    :class:`Assumption` instead.
+    Each task carries verifiable line-level citations via :class:`SourceReference`.
+    When ``grounded=False`` the task explicitly marks insufficient source data
+    (``engineer_days`` must be 0, ``sources`` empty). Novel scope with no
+    historical analog should surface as an :class:`Assumption` instead.
     """
 
     name: str
@@ -235,9 +250,29 @@ class TaskItem(BaseModel):
         default=None, description="One-line scope of the task."
     )
     engineer_days: int = Field(ge=0)
-    sources: list[int] = Field(
-        default_factory=list, description="Chunk ids that back this task."
+    rationale: str = Field(description="Why this effort estimate was assigned.")
+    grounded: bool = Field(
+        description="True when backed by at least one retrieved source; False when "
+        "the context lacks sufficient data for this line.",
     )
+    sources: list[SourceReference] = Field(
+        default_factory=list,
+        description="Non-empty iff grounded is True; each entry cites a real chunk.",
+    )
+
+    @model_validator(mode="after")
+    def _grounding_integrity(self) -> TaskItem:
+        if self.grounded:
+            if not self.sources:
+                raise ValueError("grounded=True requires at least one SourceReference")
+        else:
+            if self.sources:
+                raise ValueError("grounded=False must not cite sources")
+            if self.engineer_days != 0:
+                raise ValueError(
+                    "grounded=False lines must not invent hours (engineer_days must be 0)"
+                )
+        return self
 
 
 class WorkModule(BaseModel):
@@ -353,6 +388,37 @@ class GenerateRequest(BaseModel):
     kept_chunks: list[RetrievedChunk] = Field(default_factory=list)
 
 
+class LineCitationStatus(BaseModel):
+    """Per-task outcome from :func:`validation.verify_citations`."""
+
+    module_name: str
+    task_name: str
+    status: Literal["grounded_ok", "dangling_citation", "insufficient_data", "integrity_violation"]
+    cited_chunk_ids: list[str] = Field(default_factory=list)
+    invalid_chunk_ids: list[str] = Field(default_factory=list)
+
+
+class CitationReport(BaseModel):
+    """Post-generation citation verification report."""
+
+    grounded_ok: list[LineCitationStatus] = Field(default_factory=list)
+    dangling_citations: list[LineCitationStatus] = Field(default_factory=list)
+    insufficient_data: list[LineCitationStatus] = Field(default_factory=list)
+    integrity_violations: list[LineCitationStatus] = Field(default_factory=list)
+
+    @property
+    def has_dangling(self) -> bool:
+        return bool(self.dangling_citations)
+
+    @property
+    def fabricated_chunk_ids(self) -> list[str]:
+        """De-duplicated dangling chunk ids across all lines (sorted)."""
+        seen: set[str] = set()
+        for line in self.dangling_citations:
+            seen.update(line.invalid_chunk_ids)
+        return sorted(seen)
+
+
 class GenerateResult(BaseModel):
     """Output of the generation stage: the estimate plus the grounding signals
     the wizard surfaces (instead of auto-retrying like the full pipeline)."""
@@ -360,7 +426,11 @@ class GenerateResult(BaseModel):
     estimate: Estimate
     fabricated_source_ids: list[int] = Field(
         default_factory=list,
-        description="Cited source ids not present in kept_chunks (empty = clean).",
+        description="Legacy: top-level cited ids not present in kept_chunks (empty = clean).",
+    )
+    citation_report: CitationReport | None = Field(
+        default=None,
+        description="Line-level citation verification (Session 11).",
     )
     coherent: bool = Field(
         description="False when an insufficient estimate still carries numbers."
