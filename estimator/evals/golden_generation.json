@@ -1,0 +1,42 @@
+{
+  "description": "Session 11 golden set for generation evaluation (RAGAS). Extends the Session 10 retrieval golden set (evals/golden_retrieval.json) with meeting transcripts and expert ground-truth estimates. Each ground_truth summarises the expected module breakdown and engineer-days derived from the annotated relevant budgets.",
+  "corpus": "data/budgets_sample.json",
+  "chunk_types": ["budget_component"],
+  "queries": [
+    {
+      "id": "Q1",
+      "transcript": "Reunión con FintechNova: quieren una app móvil de banca con autenticación OAuth2, cumplimiento PSD2, autenticación reforzada del cliente y un libro mayor de transacciones. Equipo de 4, lanzamiento en dos trimestres.",
+      "query": "Mobile banking application with OAuth2 authentication, PSD2 open banking compliance, strong customer authentication and a transaction ledger.",
+      "relevant_budget_ids": ["BUD-2024-001", "BUD-2024-003"],
+      "ground_truth": "Estimación esperada (~70 días de ingeniero, confianza media-alta): Módulo Autenticación y acceso — OAuth2 backend (~15 días, BUD-2024-001 AUTH-001, 120h); conectores PSD2/SCA (~20 días, BUD-2024-001 PSD2-002, 160h). Módulo Core transaccional — servicio de libro mayor (~18 días, BUD-2024-001 TXN-003, 140h). Módulo Pagos — núcleo de gateway y conciliación (~28 días combinando BUD-2024-003 GATE-001 y RECON-003). Notificaciones push/email (~8 días, BUD-2024-001 NOTIF-004). Duración orientativa 14-18 semanas para un equipo de 4."
+    },
+    {
+      "id": "Q2",
+      "transcript": "El cliente RetailMax pide un e-commerce headless: catálogo de productos, carrito y checkout, y recomendaciones personalizadas. Stack Node/GraphQL, SEO importante. Presupuesto acotado, MVP en 4 meses.",
+      "query": "Headless e-commerce storefront with a product catalog, shopping cart checkout and personalized product recommendations.",
+      "relevant_budget_ids": ["BUD-2024-005", "BUD-2024-006", "BUD-2024-007", "BUD-2024-017"],
+      "ground_truth": "Estimación esperada (~58 días de ingeniero, confianza alta): Módulo Catálogo — API GraphQL con búsqueda facetada (~19 días, BUD-2024-005 CATALOG-001, 150h). Módulo Checkout — carrito y orquestación de pago (~18 días, BUD-2024-005 CART-002, 140h). Módulo Recomendaciones — API de personalización (~14 días, BUD-2024-005 RECO-003, 110h). Frontend PWA/SSR (~8 días, BUD-2024-005 STORE-004, 60h). Total orientativo ~460-520 horas históricas del presupuesto ShopSphere; duración 12-16 semanas."
+    },
+    {
+      "id": "Q3",
+      "transcript": "Red de salud regional: plataforma de telemedicina con agenda de citas de pacientes, consultas por vídeo e integración HL7/FHIR con su EHR Cerner. Cumplimiento HIPAA desde el día uno.",
+      "query": "Telemedicine platform for patient appointment scheduling and video consultations with HL7/FHIR integration and clinical records.",
+      "relevant_budget_ids": ["BUD-2024-009", "BUD-2024-010"],
+      "ground_truth": "Estimación esperada (~65 días de ingeniero, confianza media-alta): Módulo Integraciones clínicas — capa FHIR R4 (~24 días, BUD-2024-009 FHIR-001, 190h). Módulo Agenda — motor de citas y recordatorios (~19 días, BUD-2024-009 APPT-002, 150h). Módulo Telemedicina — sesiones WebRTC (~20 días, BUD-2024-009 VIDEO-003, 160h). Módulo Cumplimiento — consentimiento y auditoría (~8 días, BUD-2024-009 CONSENT-004, 60h). Duración 16-20 semanas dado el contexto regulatorio."
+    },
+    {
+      "id": "Q4",
+      "transcript": "Planta de acero del norte: plataforma IoT industrial que ingiera telemetría de sensores para mantenimiento predictivo y monitorización en tiempo real de equipos críticos.",
+      "query": "Industrial IoT platform ingesting sensor telemetry for predictive maintenance and real-time equipment monitoring in a factory.",
+      "relevant_budget_ids": ["BUD-2024-013", "BUD-2024-015"],
+      "ground_truth": "Estimación esperada (~63 días de ingeniero, confianza alta): Módulo Ingesta — telemetría MQTT a time-series (~21 días, BUD-2024-013 TELE-001, 170h). Módulo ML/Operaciones — modelos de mantenimiento predictivo (~25 días, BUD-2024-013 PRED-002, 200h). Módulo Integración SCADA — alertas en dashboards de planta (~16 días, BUD-2024-013 SCADA-003, 130h). Monitorización en tiempo real y alertas operativas (~16 días adicionales si se ancla en BUD-2024-015). Duración 14-18 semanas."
+    },
+    {
+      "id": "Q5",
+      "transcript": "Startup PayStream: gateway de pagos en tiempo real con detección de fraude, conciliación de transacciones y libro mayor de doble entrada. Latencia sub-100ms en autorización.",
+      "query": "Real-time payments gateway with fraud detection, transaction reconciliation and a double-entry ledger.",
+      "relevant_budget_ids": ["BUD-2024-003", "BUD-2024-001"],
+      "ground_truth": "Estimación esperada (~75 días de ingeniero, confianza alta): Módulo Gateway — autorización/captura de alto throughput (~28 días, BUD-2024-003 GATE-001, 220h). Módulo Fraude — scoring en streaming (~25 días, BUD-2024-003 FRAUD-002, 200h). Módulo Conciliación — jobs diarios y cuadre (~15 días, BUD-2024-003 RECON-003, 120h). Módulo Ledger — doble entrada e idempotencia (~18 días, BUD-2024-001 TXN-003, 140h). Duración 16-22 semanas."
+    }
+  ]
+}

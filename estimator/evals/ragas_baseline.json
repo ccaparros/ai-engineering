@@ -1,0 +1,3241 @@
+{
+  "metrics": [
+    "faithfulness",
+    "answer_relevancy",
+    "context_precision",
+    "context_recall"
+  ],
+  "averages": {
+    "faithfulness": 0.4966794173852997,
+    "answer_relevancy": 0.18880926992957514,
+    "context_precision": 0.9833333333025556,
+    "context_recall": 0.72
+  },
+  "judge_model": "gpt-4o-mini",
+  "search_mode": "hybrid",
+  "rerank": true,
+  "rows": [
+    {
+      "id": "Q1",
+      "question": "Reunión con FintechNova: quieren una app móvil de banca con autenticación OAuth2, cumplimiento PSD2, autenticación reforzada del cliente y un libro mayor de transacciones. Equipo de 4, lanzamiento en dos trimestres.",
+      "answer": "Confianza: medium\nTotal días de ingeniero: 61\nDuración semanas: 4\nRazonamiento: We mapped the user-requested features directly to closely matching 2024 finance-sector budget components. OAuth 2.0 backend (120h), PSD2 connectors with SCA/consent (160h), transaction ledger with idempotency/reconciliation/audit (140h), and notifications via APNs/FCM and email (60h) align well with the brief. We converted hours to engineer-days at 8h/day and distributed effort across concrete tasks that are explicitly named in each source description, keeping allocations proportional to each component’s complexity and scope. The estimate excludes mobile frontend and broader delivery overhead due to lack of sources, so confidence is medium rather than high.\nMódulo Authentication & Access (OAuth 2.0 backend):\n  - Implement OAuth 2.0 authorization code and refresh token flows: 6 días. Allocated from the high-complexity OAuth 2.0 backend scope; flows are the primary path and warrant the largest share of the 120h component. Fuentes: chunk 1 (BUD-2024-001): «Implementation of OAuth 2.0 flows (authorization code, refresh token)»; chunk 1 (BUD-2024-001): «Estimated hours: 120»\n  - JWT-based session management: 4 días. Explicitly called out in the OAuth component; mid-sized share within the 120h scope. Fuentes: chunk 1 (BUD-2024-001): «JWT-based session management»\n  - Multi-tenant token isolation: 3 días. Dedicated effort to isolation mechanisms as per source description. Fuentes: chunk 1 (BUD-2024-001): «multi-tenant token isolation»\n  - Per-client rate limiting: 2 días. Targeted task for rate limiting as specified in the component. Fuentes: chunk 1 (BUD-2024-001): «rate limiting per client.»\nMódulo PSD2 Open Banking & SCA:\n  - Account Information (AIS) endpoints: 6 días. Direct mapping from PSD2 connectors component; significant portion of 160h. Fuentes: chunk 2 (BUD-2024-001): «Account information and payment initiation endpoints compliant with PSD2/Berlin Group»; chunk 2 (BUD-2024-001): «Estimated hours: 160»\n  - Payment Initiation (PIS) endpoints: 6 días. Explicitly listed; similar complexity share to AIS within the 160h component. Fuentes: chunk 2 (BUD-2024-001): «Account information and payment initiation endpoints compliant with PSD2/Berlin Group»\n  - Strong Customer Authentication (SCA): 4 días. SCA is explicitly included in this component; mid-sized share. Fuentes: chunk 2 (BUD-2024-001): «including strong customer authentication (SCA)»\n  - Consent management: 4 días. Consent management is explicitly included; remaining share of the 160h. Fuentes: chunk 2 (BUD-2024-001): «and consent management.»\nMódulo Core Domain: Transaction Ledger:\n  - Double-entry ledger model and posting engine: 6 días. Primary capability in the ledger component; largest share of the 140h. Fuentes: chunk 3 (BUD-2024-001): «Double-entry transaction ledger»; chunk 3 (BUD-2024-001): «Estimated hours: 140»\n  - Idempotent write operations: 4 días. Explicit requirement in the component; safeguards for retries. Fuentes: chunk 3 (BUD-2024-001): «idempotent writes»\n  - Daily reconciliation jobs: 4 días. Directly cited capability; medium share of effort. Fuentes: chunk 3 (BUD-2024-001): «daily reconciliation jobs»\n  - Audit trail of balance changes: 4 días. Explicitly cited capability; remaining share of the 140h. Fuentes: chunk 3 (BUD-2024-001): «an audit trail of every balance change.»\nMódulo Notifications:\n  - Event-driven triggers and wiring: 2 días. Covered in the component description as event-driven notifications. Fuentes: chunk 4 (BUD-2024-001): «Event-driven notifications for transaction alerts and security events»\n  - Mobile push (APNs/FCM): 3 días. Explicitly calls out APNs/FCM delivery; mid share of 60h. Fuentes: chunk 4 (BUD-2024-001): «delivered via APNs/FCM»\n  - Transactional email: 3 días. Explicitly calls out transactional email; remaining share of 60h. Fuentes: chunk 4 (BUD-2024-001): «and transactional email.»; chunk 4 (BUD-2024-001): «Estimated hours: 60»\nMódulo Mobile App Frontend (iOS/Android) - scope placeholder:\n  - Mobile UI/UX flows (onboarding, accounts, payments): sin datos suficientes (0 días). The provided sources do not include any mobile app/frontend budgets; cannot ground an estimate.\n  - App store provisioning and release: sin datos suficientes (0 días). No historical source in context for mobile release activities.\nMódulo Infrastructure & DevOps - scope placeholder:\n  - CI/CD pipelines: sin datos suficientes (0 días). No directly applicable source components for CI/CD in the provided context.\n  - Cloud infrastructure & monitoring: sin datos suficientes (0 días). No historical budget chunk provided for infra/monitoring.\nMódulo QA & Testing - scope placeholder:\n  - End-to-end and performance testing: sin datos suficientes (0 días). Testing effort is not separately budgeted in the provided sources.\nMódulo Project Management - scope placeholder:\n  - Project planning and coordination: sin datos suficientes (0 días). No PM/coordination budget present in sources.\nSupuestos:\n  - Converted source 'Estimated hours' to engineer-days using 1 engineer-day = 8 hours, then rounded to whole days within each component. (medium)\n  - Only backend/API components present in sources are budgeted; mobile app frontend, infra/DevOps, QA, and PM appear in scope but lack historical analogs in the provided sources. (high)\n  - Duration assumes a 4-engineer team capacity of ~20 engineer-days/week and parallelizable work; calendarized to 4 weeks to account for coordination/overhead. (low)",
+      "contexts": [
+        "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: PSD2 open banking connectors\nDescription: Account information and payment initiation endpoints compliant with PSD2/Berlin Group, including strong customer authentication (SCA) and consent management.\nTech stack: ruby_on_rails, postgresql\nComplexity: high\nEstimated hours: 160",
+        "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: Transaction ledger service\nDescription: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of every balance change.\nTech stack: ruby_on_rails, postgresql, sidekiq\nComplexity: medium\nEstimated hours: 140",
+        "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: OAuth 2.0 authentication backend\nDescription: Implementation of OAuth 2.0 flows (authorization code, refresh token) with JWT-based session management, multi-tenant token isolation, and rate limiting per client.\nTech stack: ruby_on_rails, postgresql, redis\nComplexity: high\nEstimated hours: 120",
+        "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: Push and email notifications\nDescription: Event-driven notifications for transaction alerts and security events delivered via APNs/FCM and transactional email.\nTech stack: ruby_on_rails, redis\nComplexity: low\nEstimated hours: 60",
+        "[Project: Decomposition of a monolithic core banking platform into domain services]\n[Client sector: finance | Year: 2024 | Main tech: java_spring]\n\nComponent: Core banking ledger extraction and strangler migration\nDescription: This component covers the full extraction of the general ledger, posting engine, and balance computation logic out of the existing thirty-year-old COBOL and PL/SQL monolith into a new event-sourced Java service, executed under a strangler-fig pattern so that the legacy system and the new service run side by side for the entire duration of the migration without any downtime for the retail and corporate banking channels. The work begins with a complete reverse-engineering exercise: the team must read and document the approximately four hundred stored procedures that currently implement double-entry bookkeeping, interest accrual, fee calculation, end-of-day batch settlement, and regulatory provisioning, because none of this logic is documented anywhere except in the code itself and in the heads of two engineers who are scheduled to retire within the year. Each stored procedure is catalogued, its inputs and outputs are characterised, its side effects on the forty-seven tables of the ledger schema are mapped, and a golden-master test harness is built that captures the exact byte-level output of the legacy system for a representative sample of one hundred thousand historical transactions spanning fifteen years, including leap-year edge cases, currency redenomination events, negative-interest-rate periods, and the migration from peseta to euro that still leaves residual rounding artefacts in some long-lived accounts. Once the golden master is in place, the new service is built incrementally: first the read path, exposing balances and statements through a versioned REST and gRPC API backed by a read model projected from an append-only event store, validated continuously against the legacy system through a shadow-traffic comparison layer that replays every production read against both systems and alerts on any divergence beyond a configurable tolerance of one cent. Then the write path is migrated account-product by account-product, starting with the simplest demand-deposit accounts and progressing through savings products, term deposits, revolving credit lines, mortgages with complex amortisation schedules, and finally the syndicated corporate facilities that involve multiple currencies, participation tranches, and bespoke fee structures negotiated per client. Every write is dual-written to both systems during a bake-in period, with the legacy system remaining the system of record until the new service has demonstrated bit-for-bit equivalence over a full quarterly close including the statutory regulatory reporting run that feeds the central bank. The component also includes the design and implementation of the event schema and its evolution strategy, since financial events are immutable and must be replayable decades into the future for audit and dispute resolution: this means a carefully versioned Avro schema registry, upcasting functions for every schema change, and a documented compatibility policy. Idempotency is mandatory throughout, because the upstream channels retry aggressively and a duplicated posting in a banking ledger is a regulatory incident, so every command carries a client-generated idempotency key that is deduplicated at the boundary and the deduplication window is sized to survive the longest plausible network partition. Observability is treated as a first-class deliverable: distributed tracing across the strangler boundary, business-level metrics for posting latency and end-of-day completion time, and a reconciliation dashboard that the finance operations team uses every morning to confirm that the two systems agreed overnight. The component further includes a comprehensive data migration plan for the historical balances, a cutover runbook with explicit rollback gates at each stage, a parallel-run sign-off protocol requiring the chief financial officer and the head of regulatory reporting to approve before the legacy write path is finally disabled, and a decommissioning plan for the COBOL programs that includes archival of the source code and the batch job control language for the seven-year retention period mandated by the regulator. Finally, the estimate accounts for the substantial coordination overhead of working against a live banking system: change windows are restricted to weekend nights, every deployment requires a separate approval from the operational risk committee, penetration testing must be repeated after each major milestone, and the team must maintain a frozen replica of the production environment for forensic replay in case any discrepancy is detected after cutover. Beyond the ledger itself, the component absorbs a long tail of cross-cutting concerns that a naive estimate would miss entirely. Currency handling must support the full ISO 4217 set with per-currency rounding rules, half-even versus half-up banker's rounding depending on the product, and a pluggable foreign-exchange rate source with intraday revaluation for multi-currency corporate accounts; every rounding decision is logged so that a treasury auditor can reconstruct exactly why a given cent landed where it did. Interest accrual is its own subsystem: daily accrual with multiple day-count conventions, tiered and stepped rates, promotional introductory rates that expire on calendar boundaries, retroactive rate corrections that must be reposted without rewriting history, and the negative-rate handling that European banks had to retrofit and that breaks many off-the-shelf engines. Fee logic is similarly intricate, spanning maintenance fees with balance-based waivers, transaction fees with monthly free-allowance buckets, overdraft fees with cooling-off windows mandated by consumer-protection regulation, and bespoke fee waivers negotiated for private-banking clients that must be encoded as data, not as code, so that a product manager can change them without a release. The posting engine must enforce the bank's chart of accounts and its hierarchy of control accounts, guaranteeing that every business transaction nets to zero across debit and credit legs even when a single customer action fans out into a dozen internal postings across suspense, clearing, interest-payable, and tax-withholding accounts. End-of-day processing is a hard real-time deadline: the entire book must be closed, revalued, and reconciled before the regulatory reporting window opens, which means the new service has to beat the legacy batch on wall-clock time while producing identical figures, and the team must build a performance test that replays a peak-volume day at two-times speed to prove headroom. Security and segregation of duties are pervasive: maker-checker workflows on any manual adjustment, immutable audit logging of every privileged action, field-level encryption of account identifiers at rest, and a key-rotation procedure that does not require re-encrypting the entire historical store. The component also includes onboarding and knowledge-transfer sessions with the two retiring engineers, recorded and transcribed, because their tacit knowledge is the single largest project risk; a glossary of the bank's idiosyncratic terminology; and a decision log capturing every place where the new system deliberately diverges from a legacy behaviour that was itself a bug, each such divergence signed off by the business owner so that nobody later mistakes an intentional fix for a regression.\nTech stack: java_spring, kafka, postgresql, oracle, cobol\nComplexity: high\nEstimated hours: 520"
+      ],
+      "ground_truth": "Estimación esperada (~70 días de ingeniero, confianza media-alta): Módulo Autenticación y acceso — OAuth2 backend (~15 días, BUD-2024-001 AUTH-001, 120h); conectores PSD2/SCA (~20 días, BUD-2024-001 PSD2-002, 160h). Módulo Core transaccional — servicio de libro mayor (~18 días, BUD-2024-001 TXN-003, 140h). Módulo Pagos — núcleo de gateway y conciliación (~28 días combinando BUD-2024-003 GATE-001 y RECON-003). Notificaciones push/email (~8 días, BUD-2024-001 NOTIF-004). Duración orientativa 14-18 semanas para un equipo de 4.",
+      "citation_report": {
+        "grounded_ok": [
+          {
+            "module_name": "Authentication & Access (OAuth 2.0 backend)",
+            "task_name": "Implement OAuth 2.0 authorization code and refresh token flows",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "1",
+              "1"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Authentication & Access (OAuth 2.0 backend)",
+            "task_name": "JWT-based session management",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "1"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Authentication & Access (OAuth 2.0 backend)",
+            "task_name": "Multi-tenant token isolation",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "1"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Authentication & Access (OAuth 2.0 backend)",
+            "task_name": "Per-client rate limiting",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "1"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "PSD2 Open Banking & SCA",
+            "task_name": "Account Information (AIS) endpoints",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "2",
+              "2"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "PSD2 Open Banking & SCA",
+            "task_name": "Payment Initiation (PIS) endpoints",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "2"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "PSD2 Open Banking & SCA",
+            "task_name": "Strong Customer Authentication (SCA)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "2"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "PSD2 Open Banking & SCA",
+            "task_name": "Consent management",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "2"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Core Domain: Transaction Ledger",
+            "task_name": "Double-entry ledger model and posting engine",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3",
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Core Domain: Transaction Ledger",
+            "task_name": "Idempotent write operations",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Core Domain: Transaction Ledger",
+            "task_name": "Daily reconciliation jobs",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Core Domain: Transaction Ledger",
+            "task_name": "Audit trail of balance changes",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Notifications",
+            "task_name": "Event-driven triggers and wiring",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "4"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Notifications",
+            "task_name": "Mobile push (APNs/FCM)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "4"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Notifications",
+            "task_name": "Transactional email",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "4",
+              "4"
+            ],
+            "invalid_chunk_ids": []
+          }
+        ],
+        "dangling_citations": [],
+        "insufficient_data": [
+          {
+            "module_name": "Mobile App Frontend (iOS/Android) - scope placeholder",
+            "task_name": "Mobile UI/UX flows (onboarding, accounts, payments)",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Mobile App Frontend (iOS/Android) - scope placeholder",
+            "task_name": "App store provisioning and release",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Infrastructure & DevOps - scope placeholder",
+            "task_name": "CI/CD pipelines",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Infrastructure & DevOps - scope placeholder",
+            "task_name": "Cloud infrastructure & monitoring",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "QA & Testing - scope placeholder",
+            "task_name": "End-to-end and performance testing",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Project Management - scope placeholder",
+            "task_name": "Project planning and coordination",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          }
+        ],
+        "integrity_violations": []
+      },
+      "estimate": {
+        "total_engineer_days": 61,
+        "modules": [
+          {
+            "name": "Authentication & Access (OAuth 2.0 backend)",
+            "description": "Backend OAuth 2.0 authorization and token services supporting the mobile app.",
+            "tasks": [
+              {
+                "name": "Implement OAuth 2.0 authorization code and refresh token flows",
+                "description": "Build authorization code and refresh token flows for mobile app authentication.",
+                "engineer_days": 6,
+                "rationale": "Allocated from the high-complexity OAuth 2.0 backend scope; flows are the primary path and warrant the largest share of the 120h component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "1",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Implementation of OAuth 2.0 flows (authorization code, refresh token)"
+                  },
+                  {
+                    "chunk_id": "1",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 120"
+                  }
+                ]
+              },
+              {
+                "name": "JWT-based session management",
+                "description": "Implement JWT issuance/validation and session lifecycle controls.",
+                "engineer_days": 4,
+                "rationale": "Explicitly called out in the OAuth component; mid-sized share within the 120h scope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "1",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "JWT-based session management"
+                  }
+                ]
+              },
+              {
+                "name": "Multi-tenant token isolation",
+                "description": "Ensure tenant-scoped tokens and segregation across clients.",
+                "engineer_days": 3,
+                "rationale": "Dedicated effort to isolation mechanisms as per source description.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "1",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "multi-tenant token isolation"
+                  }
+                ]
+              },
+              {
+                "name": "Per-client rate limiting",
+                "description": "Implement client-level request and token-issuance rate limits.",
+                "engineer_days": 2,
+                "rationale": "Targeted task for rate limiting as specified in the component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "1",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "rate limiting per client."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "PSD2 Open Banking & SCA",
+            "description": "Account Information (AIS), Payment Initiation (PIS), consent, and SCA aligned to PSD2/Berlin Group.",
+            "tasks": [
+              {
+                "name": "Account Information (AIS) endpoints",
+                "description": "Expose account data endpoints compliant with PSD2/Berlin Group.",
+                "engineer_days": 6,
+                "rationale": "Direct mapping from PSD2 connectors component; significant portion of 160h.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "2",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Account information and payment initiation endpoints compliant with PSD2/Berlin Group"
+                  },
+                  {
+                    "chunk_id": "2",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 160"
+                  }
+                ]
+              },
+              {
+                "name": "Payment Initiation (PIS) endpoints",
+                "description": "Implement payment initiation flows per PSD2/Berlin Group profile.",
+                "engineer_days": 6,
+                "rationale": "Explicitly listed; similar complexity share to AIS within the 160h component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "2",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Account information and payment initiation endpoints compliant with PSD2/Berlin Group"
+                  }
+                ]
+              },
+              {
+                "name": "Strong Customer Authentication (SCA)",
+                "description": "Implement SCA policies and challenge flows required by PSD2.",
+                "engineer_days": 4,
+                "rationale": "SCA is explicitly included in this component; mid-sized share.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "2",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "including strong customer authentication (SCA)"
+                  }
+                ]
+              },
+              {
+                "name": "Consent management",
+                "description": "Build consent lifecycle (create, update, revoke) and enforce scopes.",
+                "engineer_days": 4,
+                "rationale": "Consent management is explicitly included; remaining share of the 160h.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "2",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "and consent management."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Core Domain: Transaction Ledger",
+            "description": "Core double-entry ledger with idempotent writes, reconciliation, and audit trail.",
+            "tasks": [
+              {
+                "name": "Double-entry ledger model and posting engine",
+                "description": "Design and implement double-entry ledger schema and posting rules.",
+                "engineer_days": 6,
+                "rationale": "Primary capability in the ledger component; largest share of the 140h.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Double-entry transaction ledger"
+                  },
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Idempotent write operations",
+                "description": "Implement idempotency keys and deduplication for ledger postings.",
+                "engineer_days": 4,
+                "rationale": "Explicit requirement in the component; safeguards for retries.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "idempotent writes"
+                  }
+                ]
+              },
+              {
+                "name": "Daily reconciliation jobs",
+                "description": "Batch jobs to reconcile balances and detect discrepancies daily.",
+                "engineer_days": 4,
+                "rationale": "Directly cited capability; medium share of effort.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "daily reconciliation jobs"
+                  }
+                ]
+              },
+              {
+                "name": "Audit trail of balance changes",
+                "description": "Immutable audit log for every balance change.",
+                "engineer_days": 4,
+                "rationale": "Explicitly cited capability; remaining share of the 140h.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "an audit trail of every balance change."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Notifications",
+            "description": "Event-driven push and email notifications for transactions and security events.",
+            "tasks": [
+              {
+                "name": "Event-driven triggers and wiring",
+                "description": "Publish/subscribe or job wiring to emit notifications on relevant events.",
+                "engineer_days": 2,
+                "rationale": "Covered in the component description as event-driven notifications.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "4",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Event-driven notifications for transaction alerts and security events"
+                  }
+                ]
+              },
+              {
+                "name": "Mobile push (APNs/FCM)",
+                "description": "Implement push delivery to iOS and Android for transaction alerts.",
+                "engineer_days": 3,
+                "rationale": "Explicitly calls out APNs/FCM delivery; mid share of 60h.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "4",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "delivered via APNs/FCM"
+                  }
+                ]
+              },
+              {
+                "name": "Transactional email",
+                "description": "Implement transactional emails for security and account events.",
+                "engineer_days": 3,
+                "rationale": "Explicitly calls out transactional email; remaining share of 60h.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "4",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "and transactional email."
+                  },
+                  {
+                    "chunk_id": "4",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 60"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Mobile App Frontend (iOS/Android) - scope placeholder",
+            "description": "Mobile UI/UX and app delivery for the banking app.",
+            "tasks": [
+              {
+                "name": "Mobile UI/UX flows (onboarding, accounts, payments)",
+                "description": "Design and implement mobile screens and flows.",
+                "engineer_days": 0,
+                "rationale": "The provided sources do not include any mobile app/frontend budgets; cannot ground an estimate.",
+                "grounded": false,
+                "sources": []
+              },
+              {
+                "name": "App store provisioning and release",
+                "description": "Prepare signing, provisioning profiles, and store submissions.",
+                "engineer_days": 0,
+                "rationale": "No historical source in context for mobile release activities.",
+                "grounded": false,
+                "sources": []
+              }
+            ]
+          },
+          {
+            "name": "Infrastructure & DevOps - scope placeholder",
+            "description": "CI/CD, environments, observability for the app.",
+            "tasks": [
+              {
+                "name": "CI/CD pipelines",
+                "description": "Automate build, test, and deploy.",
+                "engineer_days": 0,
+                "rationale": "No directly applicable source components for CI/CD in the provided context.",
+                "grounded": false,
+                "sources": []
+              },
+              {
+                "name": "Cloud infrastructure & monitoring",
+                "description": "Provision runtime, logging, metrics.",
+                "engineer_days": 0,
+                "rationale": "No historical budget chunk provided for infra/monitoring.",
+                "grounded": false,
+                "sources": []
+              }
+            ]
+          },
+          {
+            "name": "QA & Testing - scope placeholder",
+            "description": "System, integration, performance, and security testing.",
+            "tasks": [
+              {
+                "name": "End-to-end and performance testing",
+                "description": "Plan and execute test strategy.",
+                "engineer_days": 0,
+                "rationale": "Testing effort is not separately budgeted in the provided sources.",
+                "grounded": false,
+                "sources": []
+              }
+            ]
+          },
+          {
+            "name": "Project Management - scope placeholder",
+            "description": "Planning, tracking, and stakeholder management.",
+            "tasks": [
+              {
+                "name": "Project planning and coordination",
+                "description": "Backlog, sprint ceremonies, and reporting.",
+                "engineer_days": 0,
+                "rationale": "No PM/coordination budget present in sources.",
+                "grounded": false,
+                "sources": []
+              }
+            ]
+          }
+        ],
+        "duration_weeks": 4,
+        "sources": [
+          {
+            "source_id": 1,
+            "relevance": "primary",
+            "used_for": "OAuth 2.0 backend estimate and task breakdown"
+          },
+          {
+            "source_id": 2,
+            "relevance": "primary",
+            "used_for": "PSD2 connectors estimate and task breakdown"
+          },
+          {
+            "source_id": 3,
+            "relevance": "primary",
+            "used_for": "Transaction ledger estimate and task breakdown"
+          },
+          {
+            "source_id": 4,
+            "relevance": "primary",
+            "used_for": "Push/email notifications estimate and task breakdown"
+          },
+          {
+            "source_id": 53,
+            "relevance": "tangential",
+            "used_for": "Context on ledger/idempotency/observability complexities (not budgeted here)"
+          }
+        ],
+        "assumptions": [
+          {
+            "description": "Converted source 'Estimated hours' to engineer-days using 1 engineer-day = 8 hours, then rounded to whole days within each component.",
+            "impact": "medium",
+            "rationale": "Sources provide hours, while this estimate reports engineer-days; rounding may shift up to ±1 day per component."
+          },
+          {
+            "description": "Only backend/API components present in sources are budgeted; mobile app frontend, infra/DevOps, QA, and PM appear in scope but lack historical analogs in the provided sources.",
+            "impact": "high",
+            "rationale": "User brief calls for a mobile app; however, no mobile/frontend budget chunks were provided to ground an estimate."
+          },
+          {
+            "description": "Duration assumes a 4-engineer team capacity of ~20 engineer-days/week and parallelizable work; calendarized to 4 weeks to account for coordination/overhead.",
+            "impact": "low",
+            "rationale": "User brief states a 4-person team. Weeks computed from total engineer-days / team capacity, rounded up."
+          }
+        ],
+        "confidence": "medium",
+        "reasoning": "We mapped the user-requested features directly to closely matching 2024 finance-sector budget components. OAuth 2.0 backend (120h), PSD2 connectors with SCA/consent (160h), transaction ledger with idempotency/reconciliation/audit (140h), and notifications via APNs/FCM and email (60h) align well with the brief. We converted hours to engineer-days at 8h/day and distributed effort across concrete tasks that are explicitly named in each source description, keeping allocations proportional to each component’s complexity and scope. The estimate excludes mobile frontend and broader delivery overhead due to lack of sources, so confidence is medium rather than high.",
+        "insufficient_context_explanation": null
+      },
+      "chunks_retrieved": 5,
+      "ragas": {
+        "faithfulness": 0.40540540540540543,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.99999999998,
+        "context_recall": 0.6
+      }
+    },
+    {
+      "id": "Q2",
+      "question": "El cliente RetailMax pide un e-commerce headless: catálogo de productos, carrito y checkout, y recomendaciones personalizadas. Stack Node/GraphQL, SEO importante. Presupuesto acotado, MVP en 4 meses.",
+      "answer": "Confianza: medium\nTotal días de ingeniero: 59\nDuración semanas: 16\nRazonamiento: The project brief matches BUD-2024-005: a headless e-commerce with Node/GraphQL catalog, cart/checkout, personalized recommendations, and SEO-sensitive storefront. For each component, we used the source's estimated hours as the budget envelope and converted to engineer-days (8h/ED), distributing effort across concrete tasks that align verbatim with the source descriptions (e.g., faceted search, inventory availability, multi-currency pricing; stateless cart, promotion engine, tax, checkout orchestration + payment integration; collaborative filtering, feature store, low-latency APIs; PWA with SSR for SEO). We used BUD-2024-017 (Checkout: Pay with card, 40h) to ground the minimal scope of card payment integration inside the broader checkout orchestration. Because the sources do not enumerate subtask hours, allocations within each envelope are proportionate to the described features. The overall fit is strong, but uncertainty remains around exact implementation details (e.g., which payment provider, tax jurisdictions), thus confidence is medium.\nMódulo Product Catalog API (GraphQL):\n  - GraphQL API scaffolding and schema design: 2 días. Portion of the catalog API envelope dedicated to bootstrapping the GraphQL service and schema, as per source scope and hours. Fuentes: chunk 16 (BUD-2024-005): «Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasti»; chunk 16 (BUD-2024-005): «Estimated hours: 150»\n  - Faceted search resolvers with Elasticsearch: 6 días. Major slice of effort tied to the faceted search requirement in the catalog API. Fuentes: chunk 16 (BUD-2024-005): «Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasti»; chunk 16 (BUD-2024-005): «Estimated hours: 150»\n  - Inventory availability resolvers: 3 días. Explicit inventory availability feature called out in the catalog component. Fuentes: chunk 16 (BUD-2024-005): «Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasti»; chunk 16 (BUD-2024-005): «Estimated hours: 150»\n  - Multi-currency pricing logic: 3 días. Multi-currency pricing is a discrete part of the catalog scope. Fuentes: chunk 16 (BUD-2024-005): «Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasti»; chunk 16 (BUD-2024-005): «Estimated hours: 150»\n  - Elasticsearch indexing pipeline: 3 días. Backed by 'backed by Elasticsearch' requirement; indexing is necessary to support search. Fuentes: chunk 16 (BUD-2024-005): «Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasti»; chunk 16 (BUD-2024-005): «Estimated hours: 150»\n  - Caching, error handling, and performance tuning: 1 días. Non-functional hardening within the catalog component envelope. Fuentes: chunk 16 (BUD-2024-005): «Component: Product catalog API»; chunk 16 (BUD-2024-005): «Estimated hours: 150»\n  - Tests (unit/integration) for catalog GraphQL: 1 días. Quality coverage carved from the catalog budget envelope. Fuentes: chunk 16 (BUD-2024-005): «Component: Product catalog API»; chunk 16 (BUD-2024-005): «Estimated hours: 150»\nMódulo Cart & Checkout Service:\n  - Stateless cart service with Redis: 4 días. Cart service is explicitly part of this component and uses Redis. Fuentes: chunk 17 (BUD-2024-005): «Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates »; chunk 17 (BUD-2024-005): «Tech stack: node, redis, postgresql»; chunk 17 (BUD-2024-005): «Estimated hours: 140»\n  - Promotion engine: 3 días. Promotion engine is specifically called out in the component. Fuentes: chunk 17 (BUD-2024-005): «Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates »; chunk 17 (BUD-2024-005): «Estimated hours: 140»\n  - Tax calculation: 2 días. Tax calculation is part of the component scope. Fuentes: chunk 17 (BUD-2024-005): «Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates »; chunk 17 (BUD-2024-005): «Estimated hours: 140»\n  - Checkout orchestration: 3 días. Checkout orchestration explicitly included. Fuentes: chunk 17 (BUD-2024-005): «Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates »; chunk 17 (BUD-2024-005): «Estimated hours: 140»\n  - Payment provider integration (card payments): 2 días. Payment integration is named in the component; card-only scope is corroborated by the minimal checkout reference. Fuentes: chunk 17 (BUD-2024-005): «Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates »; chunk 58 (BUD-2024-017): «Description: Pay with card.»; chunk 58 (BUD-2024-017): «Estimated hours: 40»\n  - PostgreSQL persistence for orders and promos: 2 días. Component tech stack includes PostgreSQL indicating persistence work. Fuentes: chunk 17 (BUD-2024-005): «Tech stack: node, redis, postgresql»; chunk 17 (BUD-2024-005): «Estimated hours: 140»\n  - Idempotency and error handling for checkout flows: 1 días. Non-functional hardening within the checkout orchestration envelope. Fuentes: chunk 17 (BUD-2024-005): «Component: Cart and checkout service»; chunk 17 (BUD-2024-005): «Estimated hours: 140»\n  - Tests (unit/integration) for cart/checkout: 1 días. Quality coverage carved from the cart & checkout budget. Fuentes: chunk 17 (BUD-2024-005): «Component: Cart and checkout service»; chunk 17 (BUD-2024-005): «Estimated hours: 140»\nMódulo Personalized Recommendations API:\n  - Collaborative filtering pipeline: 4 días. Directly tied to collaborative-filtering requirement. Fuentes: chunk 18 (BUD-2024-005): «Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for pr»; chunk 18 (BUD-2024-005): «Estimated hours: 110»\n  - Feature store setup: 3 días. Feature store is explicitly in scope. Fuentes: chunk 18 (BUD-2024-005): «Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for pr»; chunk 18 (BUD-2024-005): «Estimated hours: 110»\n  - Low-latency recommendations API (product pages): 2 días. Low-latency API is a core element; product pages are named explicitly. Fuentes: chunk 18 (BUD-2024-005): «Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for pr»; chunk 18 (BUD-2024-005): «Estimated hours: 110»\n  - Recommendations for cart page: 1 días. Cart page is explicitly called out in the description. Fuentes: chunk 18 (BUD-2024-005): «Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for pr»; chunk 18 (BUD-2024-005): «Estimated hours: 110»\n  - Event ingestion for recs signals: 2 días. Feeding collaborative filtering requires event signals; covered by the recommendations envelope. Fuentes: chunk 18 (BUD-2024-005): «Component: Personalized recommendations»; chunk 18 (BUD-2024-005): «Estimated hours: 110»\n  - Caching and latency optimization: 1 días. Tech stack mentions redis and description requires low-latency. Fuentes: chunk 18 (BUD-2024-005): «Tech stack: node, redis»; chunk 18 (BUD-2024-005): «Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for pr»\n  - Tests (unit/perf) for recs API: 1 días. Quality and performance checks within the recommendations budget envelope. Fuentes: chunk 18 (BUD-2024-005): «Component: Personalized recommendations»; chunk 18 (BUD-2024-005): «Estimated hours: 110»\nMódulo Storefront PWA with SSR for SEO:\n  - PWA/SSR setup (Next.js): 2 días. SSR is explicitly called out for SEO. Fuentes: chunk 19 (BUD-2024-005): «Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.»; chunk 19 (BUD-2024-005): «Estimated hours: 60»\n  - Product listing pages (PLP): 2 días. Part of a storefront PWA consuming headless APIs. Fuentes: chunk 19 (BUD-2024-005): «Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.»; chunk 19 (BUD-2024-005): «Estimated hours: 60»\n  - Product detail page (PDP) with recommendations slot: 1 días. PWA consumes headless APIs; recommendations API supports product pages. Fuentes: chunk 19 (BUD-2024-005): «Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.»; chunk 18 (BUD-2024-005): «Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for pr»\n  - Cart page UI: 1 días. Cart page is a core storefront surface consuming headless APIs. Fuentes: chunk 19 (BUD-2024-005): «Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.»; chunk 17 (BUD-2024-005): «Component: Cart and checkout service»\n  - Checkout UI: 1 días. Storefront integrates with checkout orchestration from backend. Fuentes: chunk 19 (BUD-2024-005): «Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.»; chunk 17 (BUD-2024-005): «Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates »\n  - SEO essentials on SSR pages: 1 días. SEO focus via SSR called out explicitly. Fuentes: chunk 19 (BUD-2024-005): «Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.»; chunk 19 (BUD-2024-005): «Estimated hours: 60»\nSupuestos:\n  - Engineer-day conversion uses 8 hours per day and rounds to the nearest whole engineer-day within each component envelope. (medium)\n  - Scope limited to catalog, cart/checkout (single card provider), recommendations, and storefront SSR as per sources. Excludes customer accounts, CMS, analytics, shipping carriers, and complex OMS/PIM integrations. (high)\n  - Non-functional overhead such as DevOps/tooling, security reviews/compliance (e.g., PCI beyond provider-hosted flows), QA automation, and project management are not included. (high)\n  - Recommendations are collaborative-filtering based with a feature store and low-latency API; no advanced ML experimentation platform. (low)",
+      "contexts": [
+        "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Cart and checkout service\nDescription: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider.\nTech stack: node, redis, postgresql\nComplexity: high\nEstimated hours: 140",
+        "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Personalized recommendations\nDescription: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages.\nTech stack: node, redis\nComplexity: medium\nEstimated hours: 110",
+        "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Product catalog API\nDescription: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch.\nTech stack: node, graphql, elasticsearch\nComplexity: medium\nEstimated hours: 150",
+        "[Project: Headless e-commerce storefront with personalized recommendations]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Storefront PWA\nDescription: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO.\nTech stack: next_js, react\nComplexity: low\nEstimated hours: 60",
+        "[Project: Bare-bones e-commerce MVP scoped in one-line tickets]\n[Client sector: ecommerce | Year: 2024 | Main tech: node]\n\nComponent: Checkout\nDescription: Pay with card.\nTech stack: node\nComplexity: medium\nEstimated hours: 40"
+      ],
+      "ground_truth": "Estimación esperada (~58 días de ingeniero, confianza alta): Módulo Catálogo — API GraphQL con búsqueda facetada (~19 días, BUD-2024-005 CATALOG-001, 150h). Módulo Checkout — carrito y orquestación de pago (~18 días, BUD-2024-005 CART-002, 140h). Módulo Recomendaciones — API de personalización (~14 días, BUD-2024-005 RECO-003, 110h). Frontend PWA/SSR (~8 días, BUD-2024-005 STORE-004, 60h). Total orientativo ~460-520 horas históricas del presupuesto ShopSphere; duración 12-16 semanas.",
+      "citation_report": {
+        "grounded_ok": [
+          {
+            "module_name": "Product Catalog API (GraphQL)",
+            "task_name": "GraphQL API scaffolding and schema design",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "16",
+              "16"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Product Catalog API (GraphQL)",
+            "task_name": "Faceted search resolvers with Elasticsearch",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "16",
+              "16"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Product Catalog API (GraphQL)",
+            "task_name": "Inventory availability resolvers",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "16",
+              "16"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Product Catalog API (GraphQL)",
+            "task_name": "Multi-currency pricing logic",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "16",
+              "16"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Product Catalog API (GraphQL)",
+            "task_name": "Elasticsearch indexing pipeline",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "16",
+              "16"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Product Catalog API (GraphQL)",
+            "task_name": "Caching, error handling, and performance tuning",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "16",
+              "16"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Product Catalog API (GraphQL)",
+            "task_name": "Tests (unit/integration) for catalog GraphQL",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "16",
+              "16"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Cart & Checkout Service",
+            "task_name": "Stateless cart service with Redis",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "17",
+              "17",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Cart & Checkout Service",
+            "task_name": "Promotion engine",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "17",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Cart & Checkout Service",
+            "task_name": "Tax calculation",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "17",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Cart & Checkout Service",
+            "task_name": "Checkout orchestration",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "17",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Cart & Checkout Service",
+            "task_name": "Payment provider integration (card payments)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "17",
+              "58",
+              "58"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Cart & Checkout Service",
+            "task_name": "PostgreSQL persistence for orders and promos",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "17",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Cart & Checkout Service",
+            "task_name": "Idempotency and error handling for checkout flows",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "17",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Cart & Checkout Service",
+            "task_name": "Tests (unit/integration) for cart/checkout",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "17",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Personalized Recommendations API",
+            "task_name": "Collaborative filtering pipeline",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "18",
+              "18"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Personalized Recommendations API",
+            "task_name": "Feature store setup",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "18",
+              "18"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Personalized Recommendations API",
+            "task_name": "Low-latency recommendations API (product pages)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "18",
+              "18"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Personalized Recommendations API",
+            "task_name": "Recommendations for cart page",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "18",
+              "18"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Personalized Recommendations API",
+            "task_name": "Event ingestion for recs signals",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "18",
+              "18"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Personalized Recommendations API",
+            "task_name": "Caching and latency optimization",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "18",
+              "18"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Personalized Recommendations API",
+            "task_name": "Tests (unit/perf) for recs API",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "18",
+              "18"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Storefront PWA with SSR for SEO",
+            "task_name": "PWA/SSR setup (Next.js)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "19",
+              "19"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Storefront PWA with SSR for SEO",
+            "task_name": "Product listing pages (PLP)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "19",
+              "19"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Storefront PWA with SSR for SEO",
+            "task_name": "Product detail page (PDP) with recommendations slot",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "19",
+              "18"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Storefront PWA with SSR for SEO",
+            "task_name": "Cart page UI",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "19",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Storefront PWA with SSR for SEO",
+            "task_name": "Checkout UI",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "19",
+              "17"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Storefront PWA with SSR for SEO",
+            "task_name": "SEO essentials on SSR pages",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "19",
+              "19"
+            ],
+            "invalid_chunk_ids": []
+          }
+        ],
+        "dangling_citations": [],
+        "insufficient_data": [],
+        "integrity_violations": []
+      },
+      "estimate": {
+        "total_engineer_days": 59,
+        "modules": [
+          {
+            "name": "Product Catalog API (GraphQL)",
+            "description": "GraphQL product catalog with search, inventory availability, and multi-currency pricing backed by Elasticsearch.",
+            "tasks": [
+              {
+                "name": "GraphQL API scaffolding and schema design",
+                "description": "Set up Node GraphQL service and define catalog schema.",
+                "engineer_days": 2,
+                "rationale": "Portion of the catalog API envelope dedicated to bootstrapping the GraphQL service and schema, as per source scope and hours.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch."
+                  },
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Faceted search resolvers with Elasticsearch",
+                "description": "Implement faceted search queries and resolvers against Elasticsearch.",
+                "engineer_days": 6,
+                "rationale": "Major slice of effort tied to the faceted search requirement in the catalog API.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch."
+                  },
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Inventory availability resolvers",
+                "description": "Expose item availability in GraphQL and wire to inventory source.",
+                "engineer_days": 3,
+                "rationale": "Explicit inventory availability feature called out in the catalog component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch."
+                  },
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Multi-currency pricing logic",
+                "description": "Implement price lists and currency conversion in GraphQL resolvers.",
+                "engineer_days": 3,
+                "rationale": "Multi-currency pricing is a discrete part of the catalog scope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch."
+                  },
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Elasticsearch indexing pipeline",
+                "description": "Ingest catalog data into Elasticsearch for search.",
+                "engineer_days": 3,
+                "rationale": "Backed by 'backed by Elasticsearch' requirement; indexing is necessary to support search.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: GraphQL catalog API with faceted search, inventory availability and multi-currency pricing backed by Elasticsearch."
+                  },
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Caching, error handling, and performance tuning",
+                "description": "Optimize resolvers, add caching layers, and robust error handling.",
+                "engineer_days": 1,
+                "rationale": "Non-functional hardening within the catalog component envelope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Component: Product catalog API"
+                  },
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Tests (unit/integration) for catalog GraphQL",
+                "description": "Cover key resolvers: search, availability, pricing.",
+                "engineer_days": 1,
+                "rationale": "Quality coverage carved from the catalog budget envelope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Component: Product catalog API"
+                  },
+                  {
+                    "chunk_id": "16",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 150"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Cart & Checkout Service",
+            "description": "Stateless cart, promotions, tax calculation, checkout orchestration and payment provider integration.",
+            "tasks": [
+              {
+                "name": "Stateless cart service with Redis",
+                "description": "Implement add/update/remove items, retrieve cart with Redis-backed state.",
+                "engineer_days": 4,
+                "rationale": "Cart service is explicitly part of this component and uses Redis.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider."
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Tech stack: node, redis, postgresql"
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Promotion engine",
+                "description": "Implement discount rules application during cart/checkout.",
+                "engineer_days": 3,
+                "rationale": "Promotion engine is specifically called out in the component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider."
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Tax calculation",
+                "description": "Integrate tax calculation into cart totals and checkout.",
+                "engineer_days": 2,
+                "rationale": "Tax calculation is part of the component scope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider."
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Checkout orchestration",
+                "description": "Coordinate order creation, payment, and confirmation across services.",
+                "engineer_days": 3,
+                "rationale": "Checkout orchestration explicitly included.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider."
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Payment provider integration (card payments)",
+                "description": "Integrate a card-based payment provider within checkout orchestration.",
+                "engineer_days": 2,
+                "rationale": "Payment integration is named in the component; card-only scope is corroborated by the minimal checkout reference.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider."
+                  },
+                  {
+                    "chunk_id": "58",
+                    "document_id": "BUD-2024-017",
+                    "evidence": "Description: Pay with card."
+                  },
+                  {
+                    "chunk_id": "58",
+                    "document_id": "BUD-2024-017",
+                    "evidence": "Estimated hours: 40"
+                  }
+                ]
+              },
+              {
+                "name": "PostgreSQL persistence for orders and promos",
+                "description": "Model orders and promotion artifacts in PostgreSQL.",
+                "engineer_days": 2,
+                "rationale": "Component tech stack includes PostgreSQL indicating persistence work.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Tech stack: node, redis, postgresql"
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Idempotency and error handling for checkout flows",
+                "description": "Ensure safe retries and proper error surfacing in payment/checkout.",
+                "engineer_days": 1,
+                "rationale": "Non-functional hardening within the checkout orchestration envelope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Component: Cart and checkout service"
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Tests (unit/integration) for cart/checkout",
+                "description": "Cover promotions, taxes, and payment happy/edge paths.",
+                "engineer_days": 1,
+                "rationale": "Quality coverage carved from the cart & checkout budget.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Component: Cart and checkout service"
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Personalized Recommendations API",
+            "description": "Collaborative-filtering recommendations served from a feature store with low-latency APIs for product and cart pages.",
+            "tasks": [
+              {
+                "name": "Collaborative filtering pipeline",
+                "description": "Build CF model and pipelines to compute recommendations.",
+                "engineer_days": 4,
+                "rationale": "Directly tied to collaborative-filtering requirement.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages."
+                  },
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 110"
+                  }
+                ]
+              },
+              {
+                "name": "Feature store setup",
+                "description": "Design and implement feature store structures for recs.",
+                "engineer_days": 3,
+                "rationale": "Feature store is explicitly in scope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages."
+                  },
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 110"
+                  }
+                ]
+              },
+              {
+                "name": "Low-latency recommendations API (product pages)",
+                "description": "Expose recs via API for product detail pages.",
+                "engineer_days": 2,
+                "rationale": "Low-latency API is a core element; product pages are named explicitly.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages."
+                  },
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 110"
+                  }
+                ]
+              },
+              {
+                "name": "Recommendations for cart page",
+                "description": "Provide recs API targeting cart page context.",
+                "engineer_days": 1,
+                "rationale": "Cart page is explicitly called out in the description.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages."
+                  },
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 110"
+                  }
+                ]
+              },
+              {
+                "name": "Event ingestion for recs signals",
+                "description": "Capture and ingest browse/cart events feeding CF signals.",
+                "engineer_days": 2,
+                "rationale": "Feeding collaborative filtering requires event signals; covered by the recommendations envelope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Component: Personalized recommendations"
+                  },
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 110"
+                  }
+                ]
+              },
+              {
+                "name": "Caching and latency optimization",
+                "description": "Use Redis and in-memory caches to meet low-latency SLOs.",
+                "engineer_days": 1,
+                "rationale": "Tech stack mentions redis and description requires low-latency.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Tech stack: node, redis"
+                  },
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages."
+                  }
+                ]
+              },
+              {
+                "name": "Tests (unit/perf) for recs API",
+                "description": "Validate API correctness and latency under load.",
+                "engineer_days": 1,
+                "rationale": "Quality and performance checks within the recommendations budget envelope.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Component: Personalized recommendations"
+                  },
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 110"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Storefront PWA with SSR for SEO",
+            "description": "Next.js/React storefront consuming headless APIs with server-side rendering for SEO-critical pages.",
+            "tasks": [
+              {
+                "name": "PWA/SSR setup (Next.js)",
+                "description": "Bootstrap Next.js app with SSR enabled and base routing.",
+                "engineer_days": 2,
+                "rationale": "SSR is explicitly called out for SEO.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO."
+                  },
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 60"
+                  }
+                ]
+              },
+              {
+                "name": "Product listing pages (PLP)",
+                "description": "Build listing pages that consume headless APIs.",
+                "engineer_days": 2,
+                "rationale": "Part of a storefront PWA consuming headless APIs.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO."
+                  },
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 60"
+                  }
+                ]
+              },
+              {
+                "name": "Product detail page (PDP) with recommendations slot",
+                "description": "Render PDP and surface recommendations area fed by recs API.",
+                "engineer_days": 1,
+                "rationale": "PWA consumes headless APIs; recommendations API supports product pages.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO."
+                  },
+                  {
+                    "chunk_id": "18",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Collaborative-filtering recommendations served from a feature store and exposed as a low-latency API for product and cart pages."
+                  }
+                ]
+              },
+              {
+                "name": "Cart page UI",
+                "description": "Implement cart UI consuming the cart service APIs.",
+                "engineer_days": 1,
+                "rationale": "Cart page is a core storefront surface consuming headless APIs.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO."
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Component: Cart and checkout service"
+                  }
+                ]
+              },
+              {
+                "name": "Checkout UI",
+                "description": "Implement checkout steps wired to checkout orchestration.",
+                "engineer_days": 1,
+                "rationale": "Storefront integrates with checkout orchestration from backend.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO."
+                  },
+                  {
+                    "chunk_id": "17",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Stateless cart service with promotion engine, tax calculation and a checkout orchestration that integrates the payment provider."
+                  }
+                ]
+              },
+              {
+                "name": "SEO essentials on SSR pages",
+                "description": "Ensure SSR output includes key SEO meta and crawl-ready markup.",
+                "engineer_days": 1,
+                "rationale": "SEO focus via SSR called out explicitly.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Description: Progressive web app storefront consuming the headless APIs with server-side rendering for SEO."
+                  },
+                  {
+                    "chunk_id": "19",
+                    "document_id": "BUD-2024-005",
+                    "evidence": "Estimated hours: 60"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "duration_weeks": 16,
+        "sources": [
+          {
+            "source_id": 16,
+            "relevance": "primary",
+            "used_for": "Mapped to Product Catalog API module: schema, search, inventory, pricing; used 150h envelope to derive engineer-days."
+          },
+          {
+            "source_id": 17,
+            "relevance": "primary",
+            "used_for": "Mapped to Cart & Checkout module: cart, promotions, taxes, checkout orchestration, payment integration; used 140h envelope."
+          },
+          {
+            "source_id": 18,
+            "relevance": "primary",
+            "used_for": "Mapped to Personalized Recommendations module: CF, feature store, low-latency APIs; used 110h envelope."
+          },
+          {
+            "source_id": 19,
+            "relevance": "primary",
+            "used_for": "Mapped to Storefront PWA module: SSR for SEO and headless API consumption; used 60h envelope."
+          },
+          {
+            "source_id": 58,
+            "relevance": "supporting",
+            "used_for": "Benchmarked minimal card-only checkout effort within payment integration task."
+          }
+        ],
+        "assumptions": [
+          {
+            "description": "Engineer-day conversion uses 8 hours per day and rounds to the nearest whole engineer-day within each component envelope.",
+            "impact": "medium",
+            "rationale": "Historical sources provide hours; conversion is needed to express the estimate in engineer-days."
+          },
+          {
+            "description": "Scope limited to catalog, cart/checkout (single card provider), recommendations, and storefront SSR as per sources. Excludes customer accounts, CMS, analytics, shipping carriers, and complex OMS/PIM integrations.",
+            "impact": "high",
+            "rationale": "No supporting sources provided for additional subsystems; staying within historically budgeted components."
+          },
+          {
+            "description": "Non-functional overhead such as DevOps/tooling, security reviews/compliance (e.g., PCI beyond provider-hosted flows), QA automation, and project management are not included.",
+            "impact": "high",
+            "rationale": "Sources do not include explicit budgets for these cross-cutting concerns; only functional components are estimated."
+          },
+          {
+            "description": "Recommendations are collaborative-filtering based with a feature store and low-latency API; no advanced ML experimentation platform.",
+            "impact": "low",
+            "rationale": "Matches the historical recommendations component description."
+          }
+        ],
+        "confidence": "medium",
+        "reasoning": "The project brief matches BUD-2024-005: a headless e-commerce with Node/GraphQL catalog, cart/checkout, personalized recommendations, and SEO-sensitive storefront. For each component, we used the source's estimated hours as the budget envelope and converted to engineer-days (8h/ED), distributing effort across concrete tasks that align verbatim with the source descriptions (e.g., faceted search, inventory availability, multi-currency pricing; stateless cart, promotion engine, tax, checkout orchestration + payment integration; collaborative filtering, feature store, low-latency APIs; PWA with SSR for SEO). We used BUD-2024-017 (Checkout: Pay with card, 40h) to ground the minimal scope of card payment integration inside the broader checkout orchestration. Because the sources do not enumerate subtask hours, allocations within each envelope are proportionate to the described features. The overall fit is strong, but uncertainty remains around exact implementation details (e.g., which payment provider, tax jurisdictions), thus confidence is medium.",
+        "insufficient_context_explanation": null
+      },
+      "chunks_retrieved": 5,
+      "ragas": {
+        "faithfulness": 0.8529411764705882,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.99999999998,
+        "context_recall": 0.8
+      }
+    },
+    {
+      "id": "Q3",
+      "question": "Red de salud regional: plataforma de telemedicina con agenda de citas de pacientes, consultas por vídeo e integración HL7/FHIR con su EHR Cerner. Cumplimiento HIPAA desde el día uno.",
+      "answer": "Confianza: high\nTotal días de ingeniero: 71\nDuración semanas: None\nRazonamiento: El alcance del cliente (telemedicina con video, agenda de citas, integraci\u00017Dn HL7/FHIR y cumplimiento de privacidad) est\u00017D fuertemente alineado con el presupuesto hist\u00017Drico BUD-2024-009, que provee cifras en horas para cada componente clave. Se descompuso cada componente en tareas concretas, distribuyendo las horas de la fuente y convirti\u00017Dndolas a d\u00017Das-ingeniero (8 h/d\u00017Da) con redondeo al alza, manteniendo la suma total (71 d\u00017Das). Las referencias a consentimiento y auditor\u00017Da apoyan requisitos de cumplimiento, aunque HIPAA espec\u00017Dfco podr\u00017Da requerir actividades adicionales declaradas como supuestos.\nMódulo Telemedicina: sesiones de video:\n  - Se\u00014Dalizaci\u00014Dn WebRTC y gesti\u00017Dn de sesi\u00017Dn: 8 días. Distribuci\u00017Dn de la estimaci\u00017Dn hist\u00017Drica (160 horas  20 d\u00017Das) para cubrir el n\u00017Dcleo de la videoconferencia (se\u00014Dalizaci\u00014Dn y sesi\u00017Dn). Fuentes: chunk 32 (BUD-2024-009): «Component: Telemedicine video sessions\nDescription: WebRTC-based video consultation with waiting room, in-call notes and»\n  - Sala de espera virtual: 5 días. Parte de la misma estimaci\u00017Dn hist\u00017Drica (160 h) enfocada en la funcionalidad \u00003Csala de espera\u00003E. Fuentes: chunk 32 (BUD-2024-009): «Description: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nEst»\n  - Notas en llamada: 4 días. Asignaci\u00017Dn proporcional de los 160 h para cubrir notas en llamada. Fuentes: chunk 32 (BUD-2024-009): «Description: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nEst»\n  - Gesti\u00017Dn de consentimiento para grabaci\u00017Dn: 3 días. Porci\u00017Dn de los 160 h destinada a la funci\u00017Dn de consentimiento de grabaci\u00017Dn. Fuentes: chunk 32 (BUD-2024-009): «Description: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nEst»\nMódulo Agenda y programaci\u00017Dn de citas:\n  - Motor de agenda y disponibilidad de cl\u00017Dnicos: 7 días. Distribuci\u00017Dn de la estimaci\u00017Dn de 150 h ( 19 d\u00017Das) para el motor central de scheduling. Fuentes: chunk 31 (BUD-2024-009): «Component: Appointment scheduling\nDescription: Scheduling engine with clinician availability, resource booking, reminder»\n  - Reserva de recursos: 4 días. Parte de la misma bolsa de 150 h para la reserva de recursos. Fuentes: chunk 31 (BUD-2024-009): «Description: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations»\n  - Recordatorios: 4 días. Asignaci\u00017Dn proporcional de las 150 h a la l\u00017Dgica de recordatorios. Fuentes: chunk 31 (BUD-2024-009): «Description: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations»\n  - Lista de espera por cancelaciones: 4 días. Porci\u00017Dn de las 150 h destinada a la lista de espera. Fuentes: chunk 31 (BUD-2024-009): «Description: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations»\nMódulo Integraci\u00017Dn HL7 FHIR con EHR (Cerner):\n  - Mapeo FHIR R4: Patient: 7 días. Distribuci\u00017Dn de las 190 h ( 24 d\u00017Das) para cubrir el mapeo de Patient. Fuentes: chunk 30 (BUD-2024-009): «Component: FHIR integration layer\nDescription: HL7 FHIR R4 integration that maps internal patient and encounter records »\n  - Mapeo FHIR R4: Encounter: 7 días. Asignaci\u00017Dn de las 190 h al mapeo de Encounter. Fuentes: chunk 30 (BUD-2024-009): «Description: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminol»\n  - Mapeo terminol\u00017Dgico: 5 días. Parte de las 190 h destinada al mapeo terminol\u00017Dgico. Fuentes: chunk 30 (BUD-2024-009): «Description: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminol»\n  - Auditor\u00017Da de integraci\u00017Dn: 5 días. Asignaci\u00017Dn de las 190 h para implementar auditor\u00017Da de integraci\u00017Dn. Fuentes: chunk 30 (BUD-2024-009): «Description: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminol»\nMódulo Consentimiento y trazabilidad de acceso (soporte HIPAA):\n  - Captura de consentimiento: 4 días. Distribuci\u00017Dn de las 60 h ( 8 d\u00017Das) para la captura de consentimiento. Fuentes: chunk 33 (BUD-2024-009): «Component: Consent and audit module\nDescription: GDPR-aligned consent capture and immutable access audit trail for prote»\n  - Trilha de auditor\u00017Da inmutable: 4 días. Porci\u00017Dn de las 60 h asignada a la trilha de auditor\u00017Da. Fuentes: chunk 33 (BUD-2024-009): «Description: GDPR-aligned consent capture and immutable access audit trail for protected health information.\nEstimated h»\nSupuestos:\n  - 1 d\u00017Da-ingeniero = 8 horas; los componentes en horas se redondean al alza a d\u00017Das enteros al distribuir entre tareas. (high)\n  - La integraci\u00017Dn con Cerner se realiza v\u00017Da FHIR R4 est\u00017Dndar expuesto por el EHR; no se incluyen APIs propietarias espec\u00017Dficas de Cerner ni HL7 v2/MLLP. (high)\n  - No se incluyen apps nativas m\u000173viles; la telemedicina se entrega como experiencia web responsiva. (medium)\n  - Cumplimiento HIPAA adicional (an\u000173lisis de riesgos, cifrado gestionado, BAAs, retenci\u00017Dn de logs, detecci\u00017Dn de brechas) no est\u00017D incluido en este c\u000173mputo. (high)",
+      "contexts": [
+        "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Telemedicine video sessions\nDescription: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nTech stack: python_django, webrtc\nComplexity: high\nEstimated hours: 160",
+        "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: FHIR integration layer\nDescription: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminology mapping and audit logging.\nTech stack: python_django, postgresql\nComplexity: high\nEstimated hours: 190",
+        "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Appointment scheduling\nDescription: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations.\nTech stack: python_django, celery\nComplexity: medium\nEstimated hours: 150",
+        "[Project: Patient appointment and telemedicine platform with HL7/FHIR integration]\n[Client sector: healthcare | Year: 2024 | Main tech: python_django]\n\nComponent: Consent and audit module\nDescription: GDPR-aligned consent capture and immutable access audit trail for protected health information.\nTech stack: python_django, postgresql\nComplexity: low\nEstimated hours: 60",
+        "[Project: Clinical trial data capture and anonymization platform]\n[Client sector: healthcare | Year: 2024 | Main tech: python_fastapi]\n\nComponent: De-identification service\nDescription: Pseudonymization and de-identification pipeline that strips direct identifiers and applies k-anonymity checks before export.\nTech stack: python_fastapi\nComplexity: medium\nEstimated hours: 120"
+      ],
+      "ground_truth": "Estimación esperada (~65 días de ingeniero, confianza media-alta): Módulo Integraciones clínicas — capa FHIR R4 (~24 días, BUD-2024-009 FHIR-001, 190h). Módulo Agenda — motor de citas y recordatorios (~19 días, BUD-2024-009 APPT-002, 150h). Módulo Telemedicina — sesiones WebRTC (~20 días, BUD-2024-009 VIDEO-003, 160h). Módulo Cumplimiento — consentimiento y auditoría (~8 días, BUD-2024-009 CONSENT-004, 60h). Duración 16-20 semanas dado el contexto regulatorio.",
+      "citation_report": {
+        "grounded_ok": [
+          {
+            "module_name": "Telemedicina: sesiones de video",
+            "task_name": "Se\u00014Dalizaci\u00014Dn WebRTC y gesti\u00017Dn de sesi\u00017Dn",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "32"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Telemedicina: sesiones de video",
+            "task_name": "Sala de espera virtual",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "32"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Telemedicina: sesiones de video",
+            "task_name": "Notas en llamada",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "32"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Telemedicina: sesiones de video",
+            "task_name": "Gesti\u00017Dn de consentimiento para grabaci\u00017Dn",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "32"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Agenda y programaci\u00017Dn de citas",
+            "task_name": "Motor de agenda y disponibilidad de cl\u00017Dnicos",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "31"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Agenda y programaci\u00017Dn de citas",
+            "task_name": "Reserva de recursos",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "31"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Agenda y programaci\u00017Dn de citas",
+            "task_name": "Recordatorios",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "31"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Agenda y programaci\u00017Dn de citas",
+            "task_name": "Lista de espera por cancelaciones",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "31"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Integraci\u00017Dn HL7 FHIR con EHR (Cerner)",
+            "task_name": "Mapeo FHIR R4: Patient",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "30"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Integraci\u00017Dn HL7 FHIR con EHR (Cerner)",
+            "task_name": "Mapeo FHIR R4: Encounter",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "30"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Integraci\u00017Dn HL7 FHIR con EHR (Cerner)",
+            "task_name": "Mapeo terminol\u00017Dgico",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "30"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Integraci\u00017Dn HL7 FHIR con EHR (Cerner)",
+            "task_name": "Auditor\u00017Da de integraci\u00017Dn",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "30"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Consentimiento y trazabilidad de acceso (soporte HIPAA)",
+            "task_name": "Captura de consentimiento",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "33"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Consentimiento y trazabilidad de acceso (soporte HIPAA)",
+            "task_name": "Trilha de auditor\u00017Da inmutable",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "33"
+            ],
+            "invalid_chunk_ids": []
+          }
+        ],
+        "dangling_citations": [],
+        "insufficient_data": [],
+        "integrity_violations": []
+      },
+      "estimate": {
+        "total_engineer_days": 71,
+        "modules": [
+          {
+            "name": "Telemedicina: sesiones de video",
+            "description": "Implementacin de consultas por video basadas en WebRTC con sala de espera, notas en llamada y gestin de consentimiento para grabacin.",
+            "tasks": [
+              {
+                "name": "Se\u00014Dalizaci\u00014Dn WebRTC y gesti\u00017Dn de sesi\u00017Dn",
+                "description": "Canales de se\u00014Dalizaci\u00014Dn, establecimiento de medios y control de la sesi\u00017Dn de videollamada.",
+                "engineer_days": 8,
+                "rationale": "Distribuci\u00017Dn de la estimaci\u00017Dn hist\u00017Drica (160 horas  20 d\u00017Das) para cubrir el n\u00017Dcleo de la videoconferencia (se\u00014Dalizaci\u00014Dn y sesi\u00017Dn).",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "32",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Component: Telemedicine video sessions\nDescription: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nEstimated hours: 160"
+                  }
+                ]
+              },
+              {
+                "name": "Sala de espera virtual",
+                "description": "Pantalla de pre-llamada y cola de pacientes hasta que el cl\u00017Dnico inicie.",
+                "engineer_days": 5,
+                "rationale": "Parte de la misma estimaci\u00017Dn hist\u00017Drica (160 h) enfocada en la funcionalidad \u00003Csala de espera\u00003E.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "32",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nEstimated hours: 160"
+                  }
+                ]
+              },
+              {
+                "name": "Notas en llamada",
+                "description": "Captura de notas durante la consulta de video, asociadas al encuentro.",
+                "engineer_days": 4,
+                "rationale": "Asignaci\u00017Dn proporcional de los 160 h para cubrir notas en llamada.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "32",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nEstimated hours: 160"
+                  }
+                ]
+              },
+              {
+                "name": "Gesti\u00017Dn de consentimiento para grabaci\u00017Dn",
+                "description": "Flujo seguro para solicitar y registrar el consentimiento antes de grabar.",
+                "engineer_days": 3,
+                "rationale": "Porci\u00017Dn de los 160 h destinada a la funci\u00017Dn de consentimiento de grabaci\u00017Dn.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "32",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: WebRTC-based video consultation with waiting room, in-call notes and secure recording consent handling.\nEstimated hours: 160"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Agenda y programaci\u00017Dn de citas",
+            "description": "Motor de agenda con disponibilidad de cl\u00017Dnicos, reserva de recursos, recordatorios y lista de espera.",
+            "tasks": [
+              {
+                "name": "Motor de agenda y disponibilidad de cl\u00017Dnicos",
+                "description": "Definir slots y reglas de disponibilidad, asignaci\u00017Dn de citas.",
+                "engineer_days": 7,
+                "rationale": "Distribuci\u00017Dn de la estimaci\u00017Dn de 150 h ( 19 d\u00017Das) para el motor central de scheduling.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "31",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Component: Appointment scheduling\nDescription: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations.\nEstimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Reserva de recursos",
+                "description": "Asignaci\u00017Dn de salas/equipos vinculados a la cita.",
+                "engineer_days": 4,
+                "rationale": "Parte de la misma bolsa de 150 h para la reserva de recursos.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "31",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations.\nEstimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Recordatorios",
+                "description": "Generaci\u00017Dn de recordatorios (correo/SMS) antes de la cita.",
+                "engineer_days": 4,
+                "rationale": "Asignaci\u00017Dn proporcional de las 150 h a la l\u00017Dgica de recordatorios.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "31",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations.\nEstimated hours: 150"
+                  }
+                ]
+              },
+              {
+                "name": "Lista de espera por cancelaciones",
+                "description": "Gesti\u00017Dn de pacientes en espera y reasignaci\u00017Dn de huecos liberados.",
+                "engineer_days": 4,
+                "rationale": "Porci\u00017Dn de las 150 h destinada a la lista de espera.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "31",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: Scheduling engine with clinician availability, resource booking, reminders and a waitlist for cancellations.\nEstimated hours: 150"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Integraci\u00017Dn HL7 FHIR con EHR (Cerner)",
+            "description": "Capa de integraci\u00017Dn FHIR R4 para mapear pacientes/encuentros al EHR del hospital, con mapeo terminol\u00017Dgico y auditor\u00017Da.",
+            "tasks": [
+              {
+                "name": "Mapeo FHIR R4: Patient",
+                "description": "Transformar el modelo interno de paciente a FHIR R4 Patient y sincronizar con el EHR.",
+                "engineer_days": 7,
+                "rationale": "Distribuci\u00017Dn de las 190 h ( 24 d\u00017Das) para cubrir el mapeo de Patient.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "30",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Component: FHIR integration layer\nDescription: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminology mapping and audit logging.\nEstimated hours: 190"
+                  }
+                ]
+              },
+              {
+                "name": "Mapeo FHIR R4: Encounter",
+                "description": "Transformar y sincronizar encuentros/visitas con el EHR mediante FHIR Encounter.",
+                "engineer_days": 7,
+                "rationale": "Asignaci\u00017Dn de las 190 h al mapeo de Encounter.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "30",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminology mapping and audit logging.\nEstimated hours: 190"
+                  }
+                ]
+              },
+              {
+                "name": "Mapeo terminol\u00017Dgico",
+                "description": "Correspondencias de c\u00017Ddigos y cat\u00017Dlogos (p.ej., local vs est\u00017Dndar) para recursos FHIR.",
+                "engineer_days": 5,
+                "rationale": "Parte de las 190 h destinada al mapeo terminol\u00017Dgico.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "30",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminology mapping and audit logging.\nEstimated hours: 190"
+                  }
+                ]
+              },
+              {
+                "name": "Auditor\u00017Da de integraci\u00017Dn",
+                "description": "Registro de auditor\u00017Da para operaciones de integraci\u00017Dn FHIR (lecturas/escrituras).",
+                "engineer_days": 5,
+                "rationale": "Asignaci\u00017Dn de las 190 h para implementar auditor\u00017Da de integraci\u00017Dn.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "30",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: HL7 FHIR R4 integration that maps internal patient and encounter records to the hospital EHR, with terminology mapping and audit logging.\nEstimated hours: 190"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Consentimiento y trazabilidad de acceso (soporte HIPAA)",
+            "description": "M\u000173dulo de captura de consentimiento y trilha de auditor\u00017Da inmutable para acceso a PHI.",
+            "tasks": [
+              {
+                "name": "Captura de consentimiento",
+                "description": "Dise\u00017Do y persistencia del consentimiento del paciente para tratamientos/uso de datos.",
+                "engineer_days": 4,
+                "rationale": "Distribuci\u00017Dn de las 60 h ( 8 d\u00017Das) para la captura de consentimiento.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "33",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Component: Consent and audit module\nDescription: GDPR-aligned consent capture and immutable access audit trail for protected health information.\nEstimated hours: 60"
+                  }
+                ]
+              },
+              {
+                "name": "Trilha de auditor\u00017Da inmutable",
+                "description": "Implementaci\u00017Dn de auditor\u00017Da de accesos a PHI con inmutabilidad.",
+                "engineer_days": 4,
+                "rationale": "Porci\u00017Dn de las 60 h asignada a la trilha de auditor\u00017Da.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "33",
+                    "document_id": "BUD-2024-009",
+                    "evidence": "Description: GDPR-aligned consent capture and immutable access audit trail for protected health information.\nEstimated hours: 60"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "duration_weeks": null,
+        "sources": [
+          {
+            "source_id": 32,
+            "relevance": "primary",
+            "used_for": "Telemedicina por video: sala de espera, notas en llamada y consentimiento de grabaci\u00017Dn; base de horas para descomposici\u00017Dn de tareas."
+          },
+          {
+            "source_id": 31,
+            "relevance": "primary",
+            "used_for": "Agenda de citas: disponibilidad, reserva de recursos, recordatorios y lista de espera; base de horas."
+          },
+          {
+            "source_id": 30,
+            "relevance": "primary",
+            "used_for": "Integraci\u00017Dn HL7 FHIR R4 con EHR (mapas Patient/Encounter, mapeo terminol\u00017Dgico y auditor\u00017Da)."
+          },
+          {
+            "source_id": 33,
+            "relevance": "primary",
+            "used_for": "Consentimiento y auditor\u00017Da de accesos a PHI."
+          }
+        ],
+        "assumptions": [
+          {
+            "description": "1 d\u00017Da-ingeniero = 8 horas; los componentes en horas se redondean al alza a d\u00017Das enteros al distribuir entre tareas.",
+            "impact": "high",
+            "rationale": "Las fuentes proveen horas (p.ej., 160 h); para entregar d\u00017Das-ingeniero se adopta la conversi\u00017Dn habitual y se evita subestimar por fracciones."
+          },
+          {
+            "description": "La integraci\u00017Dn con Cerner se realiza v\u00017Da FHIR R4 est\u00017Dndar expuesto por el EHR; no se incluyen APIs propietarias espec\u00017Dficas de Cerner ni HL7 v2/MLLP.",
+            "impact": "high",
+            "rationale": "Las fuentes hablan de \u00003Chospital EHR\u00003E y FHIR R4 gen\u00017Drico; cualquier especificidad de Cerner podr\u00017Da a\u00014Dadir esfuerzo adicional no cubierto."
+          },
+          {
+            "description": "No se incluyen apps nativas m\u000173viles; la telemedicina se entrega como experiencia web responsiva.",
+            "impact": "medium",
+            "rationale": "Las fuentes se refieren a sesiones WebRTC/web sin detallar clientes nativos."
+          },
+          {
+            "description": "Cumplimiento HIPAA adicional (an\u000173lisis de riesgos, cifrado gestionado, BAAs, retenci\u00017Dn de logs, detecci\u00017Dn de brechas) no est\u00017D incluido en este c\u000173mputo.",
+            "impact": "high",
+            "rationale": "Solo hay fuente para consentimiento/auditor\u00017Da (orientada a GDPR). HIPAA podr\u00017Da requerir m\u000173s trabajo organizativo y t\u00017Dcnico no presupuestado aqu\u00017D."
+          }
+        ],
+        "confidence": "high",
+        "reasoning": "El alcance del cliente (telemedicina con video, agenda de citas, integraci\u00017Dn HL7/FHIR y cumplimiento de privacidad) est\u00017D fuertemente alineado con el presupuesto hist\u00017Drico BUD-2024-009, que provee cifras en horas para cada componente clave. Se descompuso cada componente en tareas concretas, distribuyendo las horas de la fuente y convirti\u00017Dndolas a d\u00017Das-ingeniero (8 h/d\u00017Da) con redondeo al alza, manteniendo la suma total (71 d\u00017Das). Las referencias a consentimiento y auditor\u00017Da apoyan requisitos de cumplimiento, aunque HIPAA espec\u00017Dfco podr\u00017Da requerir actividades adicionales declaradas como supuestos.",
+        "insufficient_context_explanation": null
+      },
+      "chunks_retrieved": 5,
+      "ragas": {
+        "faithfulness": 0.22,
+        "answer_relevancy": 0.39452541653708106,
+        "context_precision": 0.99999999995,
+        "context_recall": 0.8
+      }
+    },
+    {
+      "id": "Q4",
+      "question": "Planta de acero del norte: plataforma IoT industrial que ingiera telemetría de sensores para mantenimiento predictivo y monitorización en tiempo real de equipos críticos.",
+      "answer": "Confianza: high\nTotal días de ingeniero: 62\nDuración semanas: 13\nRazonamiento: The project closely matches the 2024 industrial Factory IoT telemetry and predictive maintenance system sources. We mapped each sourced component to a functional module and decomposed into concrete tasks directly reflected in the descriptions (MQTT/time-series with edge buffering and out-of-order; anomaly detection and RUL with scheduling; read-only SCADA overlay). We converted the provided hours (170/200/130) into engineer-days using an 8h day, then allocated those days across the sub-tasks in proportion to their emphasis in the source descriptions. We excluded unrelated sources (e.g., energy grid demand-response) and any unsourced areas to avoid overreach. The resulting total (62 engineer-days) aggregates only grounded tasks, with module-level evidence cited line-by-line.\nMódulo Sensor Telemetry Ingestion:\n  - MQTT ingestion service & broker integration: 6 días. Allocated from the component covering MQTT ingestion with a total of 170 hours; this task represents the broker/service portion of that scope when converted to engineer-days and distributed across sub-tasks. Fuentes: chunk 43 (BUD-2024-013): «Component: Sensor telemetry ingestion»; chunk 43 (BUD-2024-013): «Description: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-o»; chunk 43 (BUD-2024-013): «Estimated hours: 170»\n  - Time-series storage integration (TimescaleDB): 6 días. Part of the same 170-hour ingestion component; this share reflects the time-series store implementation and optimization. Fuentes: chunk 43 (BUD-2024-013): «Component: Sensor telemetry ingestion»; chunk 43 (BUD-2024-013): «Description: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-o»; chunk 43 (BUD-2024-013): «Estimated hours: 170»\n  - Edge buffering & sync: 5 días. Explicitly called out in the source description; allocated from the 170-hour component to cover offline buffering and reconciliation. Fuentes: chunk 43 (BUD-2024-013): «Description: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-o»; chunk 43 (BUD-2024-013): «Estimated hours: 170»\n  - Out-of-order handling & late-arrival reconciliation: 4 días. Explicitly mentioned in the ingestion component; portion of the 170 hours reserved for robust out-of-order handling. Fuentes: chunk 43 (BUD-2024-013): «Description: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-o»; chunk 43 (BUD-2024-013): «Estimated hours: 170»\nMódulo Predictive Maintenance Models:\n  - Anomaly detection model development: 10 días. Half of the modeling scope focuses on anomaly detection per the source; allocated from the 200-hour component. Fuentes: chunk 44 (BUD-2024-013): «Component: Predictive maintenance models»; chunk 44 (BUD-2024-013): «Description: Anomaly detection and remaining-useful-life models that flag machines at risk of failure and schedule maint»; chunk 44 (BUD-2024-013): «Estimated hours: 200»\n  - Remaining useful life (RUL) model development: 10 días. The other half of the modeling scope is RUL modeling; allocated from the same 200-hour component. Fuentes: chunk 44 (BUD-2024-013): «Description: Anomaly detection and remaining-useful-life models that flag machines at risk of failure and schedule maint»; chunk 44 (BUD-2024-013): «Estimated hours: 200»\n  - Alerting and maintenance scheduling logic: 5 días. Explicitly referenced in the source; the remaining portion of the 200-hour component is allocated to alerting/scheduling integration. Fuentes: chunk 44 (BUD-2024-013): «Description: Anomaly detection and remaining-useful-life models that flag machines at risk of failure and schedule maint»; chunk 44 (BUD-2024-013): «Estimated hours: 200»\nMódulo SCADA Dashboard Integration:\n  - SCADA read-only integration adapter: 6 días. Derived from the SCADA integration component; portion of the 130-hour budget for establishing read-only integration. Fuentes: chunk 45 (BUD-2024-013): «Component: SCADA dashboard integration»; chunk 45 (BUD-2024-013): «Description: Read-only integration with the plant SCADA system to overlay predictive alerts on existing operator dashboa»; chunk 45 (BUD-2024-013): «Estimated hours: 130»\n  - Overlay predictive alerts service: 6 días. Explicitly stated need to overlay predictive alerts; allocated from the same 130-hour component. Fuentes: chunk 45 (BUD-2024-013): «Description: Read-only integration with the plant SCADA system to overlay predictive alerts on existing operator dashboa»; chunk 45 (BUD-2024-013): «Estimated hours: 130»\n  - Operator validation & testing (read-only flow): 4 días. Part of the integration effort to ensure overlays function correctly on existing dashboards; allocated from the 130-hour component. Fuentes: chunk 45 (BUD-2024-013): «Description: Read-only integration with the plant SCADA system to overlay predictive alerts on existing operator dashboa»; chunk 45 (BUD-2024-013): «Estimated hours: 130»\nSupuestos:\n  - Conversion rate of 1 engineer-day = 8 hours. (medium)\n  - Engineer-days are rounded to whole days per task and module. (low)\n  - Duration computed assuming 1 engineer at 5 working days per week, rounded up. (low)\n  - Scope limited strictly to sourced components (ingestion, predictive models, SCADA overlay). (high)",
+      "contexts": [
+        "[Project: Factory IoT telemetry and predictive maintenance system]\n[Client sector: industrial | Year: 2024 | Main tech: python_fastapi]\n\nComponent: Sensor telemetry ingestion\nDescription: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-order handling.\nTech stack: python_fastapi, mqtt, timescaledb\nComplexity: high\nEstimated hours: 170",
+        "[Project: Factory IoT telemetry and predictive maintenance system]\n[Client sector: industrial | Year: 2024 | Main tech: python_fastapi]\n\nComponent: Predictive maintenance models\nDescription: Anomaly detection and remaining-useful-life models that flag machines at risk of failure and schedule maintenance windows.\nTech stack: python_fastapi, scikit_learn\nComplexity: high\nEstimated hours: 200",
+        "[Project: Factory IoT telemetry and predictive maintenance system]\n[Client sector: industrial | Year: 2024 | Main tech: python_fastapi]\n\nComponent: SCADA dashboard integration\nDescription: Read-only integration with the plant SCADA system to overlay predictive alerts on existing operator dashboards.\nTech stack: python_fastapi\nComplexity: medium\nEstimated hours: 130",
+        "[Project: Energy grid monitoring and demand-response platform]\n[Client sector: industrial | Year: 2024 | Main tech: java_spring]\n\nComponent: Smart meter data pipeline\nDescription: Ingestion and validation of smart-meter interval data at scale, with gap filling and unit normalization.\nTech stack: java_spring, kafka, cassandra\nComplexity: high\nEstimated hours: 200",
+        "[Project: Energy grid monitoring and demand-response platform]\n[Client sector: industrial | Year: 2024 | Main tech: java_spring]\n\nComponent: Demand-response engine\nDescription: Demand-response event engine that dispatches load-shedding signals to participating sites and verifies delivered curtailment.\nTech stack: java_spring, postgresql\nComplexity: high\nEstimated hours: 200"
+      ],
+      "ground_truth": "Estimación esperada (~63 días de ingeniero, confianza alta): Módulo Ingesta — telemetría MQTT a time-series (~21 días, BUD-2024-013 TELE-001, 170h). Módulo ML/Operaciones — modelos de mantenimiento predictivo (~25 días, BUD-2024-013 PRED-002, 200h). Módulo Integración SCADA — alertas en dashboards de planta (~16 días, BUD-2024-013 SCADA-003, 130h). Monitorización en tiempo real y alertas operativas (~16 días adicionales si se ancla en BUD-2024-015). Duración 14-18 semanas.",
+      "citation_report": {
+        "grounded_ok": [
+          {
+            "module_name": "Sensor Telemetry Ingestion",
+            "task_name": "MQTT ingestion service & broker integration",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "43",
+              "43",
+              "43"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Sensor Telemetry Ingestion",
+            "task_name": "Time-series storage integration (TimescaleDB)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "43",
+              "43",
+              "43"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Sensor Telemetry Ingestion",
+            "task_name": "Edge buffering & sync",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "43",
+              "43"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Sensor Telemetry Ingestion",
+            "task_name": "Out-of-order handling & late-arrival reconciliation",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "43",
+              "43"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Predictive Maintenance Models",
+            "task_name": "Anomaly detection model development",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "44",
+              "44",
+              "44"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Predictive Maintenance Models",
+            "task_name": "Remaining useful life (RUL) model development",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "44",
+              "44"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Predictive Maintenance Models",
+            "task_name": "Alerting and maintenance scheduling logic",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "44",
+              "44"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "SCADA Dashboard Integration",
+            "task_name": "SCADA read-only integration adapter",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "45",
+              "45",
+              "45"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "SCADA Dashboard Integration",
+            "task_name": "Overlay predictive alerts service",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "45",
+              "45"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "SCADA Dashboard Integration",
+            "task_name": "Operator validation & testing (read-only flow)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "45",
+              "45"
+            ],
+            "invalid_chunk_ids": []
+          }
+        ],
+        "dangling_citations": [],
+        "insufficient_data": [],
+        "integrity_violations": []
+      },
+      "estimate": {
+        "total_engineer_days": 62,
+        "modules": [
+          {
+            "name": "Sensor Telemetry Ingestion",
+            "description": "MQTT-based ingestion of machine sensor telemetry into a time-series store, including edge buffering and out-of-order handling.",
+            "tasks": [
+              {
+                "name": "MQTT ingestion service & broker integration",
+                "description": "Implement MQTT-based ingestion service, topics/QoS, and connection management from sensors.",
+                "engineer_days": 6,
+                "rationale": "Allocated from the component covering MQTT ingestion with a total of 170 hours; this task represents the broker/service portion of that scope when converted to engineer-days and distributed across sub-tasks.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Component: Sensor telemetry ingestion"
+                  },
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-order handling."
+                  },
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 170"
+                  }
+                ]
+              },
+              {
+                "name": "Time-series storage integration (TimescaleDB)",
+                "description": "Design schema and implement writes, retention policies, and indexing for time-series data.",
+                "engineer_days": 6,
+                "rationale": "Part of the same 170-hour ingestion component; this share reflects the time-series store implementation and optimization.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Component: Sensor telemetry ingestion"
+                  },
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-order handling."
+                  },
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 170"
+                  }
+                ]
+              },
+              {
+                "name": "Edge buffering & sync",
+                "description": "Implement edge buffering mechanism to tolerate connectivity loss and sync buffered data to central store.",
+                "engineer_days": 5,
+                "rationale": "Explicitly called out in the source description; allocated from the 170-hour component to cover offline buffering and reconciliation.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-order handling."
+                  },
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 170"
+                  }
+                ]
+              },
+              {
+                "name": "Out-of-order handling & late-arrival reconciliation",
+                "description": "Handle out-of-order events and late-arriving telemetry with correct sequencing and upserts.",
+                "engineer_days": 4,
+                "rationale": "Explicitly mentioned in the ingestion component; portion of the 170 hours reserved for robust out-of-order handling.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: MQTT-based ingestion of machine sensor telemetry into a time-series store, with edge buffering and out-of-order handling."
+                  },
+                  {
+                    "chunk_id": "43",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 170"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Predictive Maintenance Models",
+            "description": "Develop anomaly detection and remaining-useful-life models to flag at-risk machines and schedule maintenance.",
+            "tasks": [
+              {
+                "name": "Anomaly detection model development",
+                "description": "Design, train, and validate anomaly detection models on sensor data.",
+                "engineer_days": 10,
+                "rationale": "Half of the modeling scope focuses on anomaly detection per the source; allocated from the 200-hour component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "44",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Component: Predictive maintenance models"
+                  },
+                  {
+                    "chunk_id": "44",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: Anomaly detection and remaining-useful-life models that flag machines at risk of failure and schedule maintenance windows."
+                  },
+                  {
+                    "chunk_id": "44",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 200"
+                  }
+                ]
+              },
+              {
+                "name": "Remaining useful life (RUL) model development",
+                "description": "Develop and validate RUL estimation models to predict time-to-failure.",
+                "engineer_days": 10,
+                "rationale": "The other half of the modeling scope is RUL modeling; allocated from the same 200-hour component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "44",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: Anomaly detection and remaining-useful-life models that flag machines at risk of failure and schedule maintenance windows."
+                  },
+                  {
+                    "chunk_id": "44",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 200"
+                  }
+                ]
+              },
+              {
+                "name": "Alerting and maintenance scheduling logic",
+                "description": "Implement logic to flag at-risk machines and schedule maintenance windows based on model outputs.",
+                "engineer_days": 5,
+                "rationale": "Explicitly referenced in the source; the remaining portion of the 200-hour component is allocated to alerting/scheduling integration.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "44",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: Anomaly detection and remaining-useful-life models that flag machines at risk of failure and schedule maintenance windows."
+                  },
+                  {
+                    "chunk_id": "44",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 200"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "SCADA Dashboard Integration",
+            "description": "Read-only integration to overlay predictive alerts onto existing operator SCADA dashboards.",
+            "tasks": [
+              {
+                "name": "SCADA read-only integration adapter",
+                "description": "Implement read-only connector to the plant SCADA system to fetch required context.",
+                "engineer_days": 6,
+                "rationale": "Derived from the SCADA integration component; portion of the 130-hour budget for establishing read-only integration.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "45",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Component: SCADA dashboard integration"
+                  },
+                  {
+                    "chunk_id": "45",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: Read-only integration with the plant SCADA system to overlay predictive alerts on existing operator dashboards."
+                  },
+                  {
+                    "chunk_id": "45",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 130"
+                  }
+                ]
+              },
+              {
+                "name": "Overlay predictive alerts service",
+                "description": "Create service to overlay predictive alerts on existing operator dashboards without modifying SCADA control paths.",
+                "engineer_days": 6,
+                "rationale": "Explicitly stated need to overlay predictive alerts; allocated from the same 130-hour component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "45",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: Read-only integration with the plant SCADA system to overlay predictive alerts on existing operator dashboards."
+                  },
+                  {
+                    "chunk_id": "45",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 130"
+                  }
+                ]
+              },
+              {
+                "name": "Operator validation & testing (read-only flow)",
+                "description": "Test overlays with operators and validate no impact on SCADA control, read-only data paths.",
+                "engineer_days": 4,
+                "rationale": "Part of the integration effort to ensure overlays function correctly on existing dashboards; allocated from the 130-hour component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "45",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Description: Read-only integration with the plant SCADA system to overlay predictive alerts on existing operator dashboards."
+                  },
+                  {
+                    "chunk_id": "45",
+                    "document_id": "BUD-2024-013",
+                    "evidence": "Estimated hours: 130"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "duration_weeks": 13,
+        "sources": [
+          {
+            "source_id": 43,
+            "relevance": "primary",
+            "used_for": "Mapped to Sensor Telemetry Ingestion module; provided scope (MQTT, time-series, edge buffering, out-of-order) and total hours used to derive engineer-days."
+          },
+          {
+            "source_id": 44,
+            "relevance": "primary",
+            "used_for": "Mapped to Predictive Maintenance Models module; provided modeling scope and total hours converted to engineer-days."
+          },
+          {
+            "source_id": 45,
+            "relevance": "primary",
+            "used_for": "Mapped to SCADA Dashboard Integration module; provided integration scope and total hours converted to engineer-days."
+          }
+        ],
+        "assumptions": [
+          {
+            "description": "Conversion rate of 1 engineer-day = 8 hours.",
+            "impact": "medium",
+            "rationale": "Historical sources provide hours; estimate requires engineer-days. We converted source hours to days and distributed across tasks."
+          },
+          {
+            "description": "Engineer-days are rounded to whole days per task and module.",
+            "impact": "low",
+            "rationale": "The sources list whole hours; we rounded to integer engineer-days when allocating to granular tasks, keeping module totals close to the source hours."
+          },
+          {
+            "description": "Duration computed assuming 1 engineer at 5 working days per week, rounded up.",
+            "impact": "low",
+            "rationale": "Duration_weeks is derived from total engineer-days/5 and rounded up for scheduling clarity; adjust with actual team size."
+          },
+          {
+            "description": "Scope limited strictly to sourced components (ingestion, predictive models, SCADA overlay).",
+            "impact": "high",
+            "rationale": "No historical sources provided for broader platform areas (e.g., user auth, security hardening, DevOps, QA), so they are excluded from grounded effort and would be additional scope."
+          }
+        ],
+        "confidence": "high",
+        "reasoning": "The project closely matches the 2024 industrial Factory IoT telemetry and predictive maintenance system sources. We mapped each sourced component to a functional module and decomposed into concrete tasks directly reflected in the descriptions (MQTT/time-series with edge buffering and out-of-order; anomaly detection and RUL with scheduling; read-only SCADA overlay). We converted the provided hours (170/200/130) into engineer-days using an 8h day, then allocated those days across the sub-tasks in proportion to their emphasis in the source descriptions. We excluded unrelated sources (e.g., energy grid demand-response) and any unsourced areas to avoid overreach. The resulting total (62 engineer-days) aggregates only grounded tasks, with module-level evidence cited line-by-line.",
+        "insufficient_context_explanation": null
+      },
+      "chunks_retrieved": 5,
+      "ragas": {
+        "faithfulness": 0.2777777777777778,
+        "answer_relevancy": 0.5495209331107946,
+        "context_precision": 0.9999999999666667,
+        "context_recall": 0.6
+      }
+    },
+    {
+      "id": "Q5",
+      "question": "Startup PayStream: gateway de pagos en tiempo real con detección de fraude, conciliación de transacciones y libro mayor de doble entrada. Latencia sub-100ms en autorización.",
+      "answer": "Confianza: medium\nTotal días de ingeniero: 94\nDuración semanas: None\nRazonamiento: The brief closely matches a prior finance project with the same major components (gateway core, real-time fraud, reconciliation, double-entry ledger, merchant dashboard). We apportioned the historical hour budgets per component into concrete tasks and converted to engineer-days at 8h/day, rounding to integers. Each grounded task cites verbatim evidence (component description, tech stack, and estimated hours) from the provided sources. Differences in implementation stack (e.g., Rails for ledger) and unknown scale introduce some variance, so confidence is medium rather than high.\nMódulo Payment Gateway Core:\n  - Authorization and capture service implementation: 8 días. Portion of the cited component to implement the core authorization/capture path. Fuentes: chunk 9 (BUD-2024-003): «Description: High-throughput payment authorization and capture service with idempotency keys, retry semantics and plugga»; chunk 9 (BUD-2024-003): «Estimated hours: 220»\n  - Idempotency key handling: 4 días. Explicitly called out in the component description; carved from the total hours. Fuentes: chunk 9 (BUD-2024-003): «Description: High-throughput payment authorization and capture service with idempotency keys, retry semantics and plugga»; chunk 9 (BUD-2024-003): «Estimated hours: 220»\n  - Retry semantics and failure handling: 4 días. Explicitly referenced as retry semantics; part of the total. Fuentes: chunk 9 (BUD-2024-003): «Description: High-throughput payment authorization and capture service with idempotency keys, retry semantics and plugga»; chunk 9 (BUD-2024-003): «Estimated hours: 220»\n  - Pluggable acquirer adapter framework: 6 días. Pluggable adapters are central in the component; allocate significant share of effort. Fuentes: chunk 9 (BUD-2024-003): «Description: High-throughput payment authorization and capture service with idempotency keys, retry semantics and plugga»; chunk 9 (BUD-2024-003): «Estimated hours: 220»\n  - Kafka messaging integration: 3 días. Kafka is in the tech stack, implying event-driven integration work. Fuentes: chunk 9 (BUD-2024-003): «Tech stack: java_spring, kafka, postgresql»; chunk 9 (BUD-2024-003): «Estimated hours: 220»\n  - PostgreSQL schema and persistence: 3 días. PostgreSQL is explicitly listed in the tech stack; allocate effort to schema/persistence. Fuentes: chunk 9 (BUD-2024-003): «Tech stack: java_spring, kafka, postgresql»; chunk 9 (BUD-2024-003): «Estimated hours: 220»\nMódulo Real-time Fraud Detection:\n  - Authorization-path fraud scoring integration: 6 días. Directly tied to streaming scoring on auth path. Fuentes: chunk 10 (BUD-2024-003): «Description: Streaming fraud scoring on the authorization path using velocity rules and a gradient-boosted model served »; chunk 10 (BUD-2024-003): «Estimated hours: 200»\n  - Velocity rules engine: 6 días. Velocity rules are explicitly part of the feature set. Fuentes: chunk 10 (BUD-2024-003): «Description: Streaming fraud scoring on the authorization path using velocity rules and a gradient-boosted model served »; chunk 10 (BUD-2024-003): «Estimated hours: 200»\n  - GBDT model serving (sub-50ms): 7 días. Specifically called out as sub-50ms model serving; major share of effort. Fuentes: chunk 10 (BUD-2024-003): «Description: Streaming fraud scoring on the authorization path using velocity rules and a gradient-boosted model served »; chunk 10 (BUD-2024-003): «Estimated hours: 200»\n  - Kafka streaming integration: 3 días. Kafka is in the tech stack for this component. Fuentes: chunk 10 (BUD-2024-003): «Tech stack: java_spring, kafka, redis»; chunk 10 (BUD-2024-003): «Estimated hours: 200»\n  - Redis-based feature cache: 3 días. Redis is explicitly listed; allocate effort to caching/state. Fuentes: chunk 10 (BUD-2024-003): «Tech stack: java_spring, kafka, redis»; chunk 10 (BUD-2024-003): «Estimated hours: 200»\nMódulo Settlement Reconciliation:\n  - Daily settlement file ingestion: 4 días. Directly tied to daily settlement ingestion. Fuentes: chunk 11 (BUD-2024-003): «Description: Daily settlement file ingestion and three-way reconciliation between gateway, acquirer and ledger with exce»; chunk 11 (BUD-2024-003): «Estimated hours: 120»\n  - Three-way reconciliation logic: 6 días. Core of the component; majority share. Fuentes: chunk 11 (BUD-2024-003): «Description: Daily settlement file ingestion and three-way reconciliation between gateway, acquirer and ledger with exce»; chunk 11 (BUD-2024-003): «Estimated hours: 120»\n  - Exception queues handling: 3 días. Exception queues explicitly mentioned. Fuentes: chunk 11 (BUD-2024-003): «Description: Daily settlement file ingestion and three-way reconciliation between gateway, acquirer and ledger with exce»; chunk 11 (BUD-2024-003): «Estimated hours: 120»\n  - PostgreSQL reconciliation schemas: 2 días. PostgreSQL in the stack implies schema work. Fuentes: chunk 11 (BUD-2024-003): «Tech stack: java_spring, postgresql»; chunk 11 (BUD-2024-003): «Estimated hours: 120»\nMódulo Double-entry Ledger Service:\n  - Double-entry ledger with idempotent writes: 8 días. Directly reflects ledger core and idempotency needs. Fuentes: chunk 3 (BUD-2024-001): «Description: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of eve»; chunk 3 (BUD-2024-001): «Estimated hours: 140»\n  - Daily reconciliation jobs: 4 días. Explicitly included as part of the component. Fuentes: chunk 3 (BUD-2024-001): «Description: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of eve»; chunk 3 (BUD-2024-001): «Estimated hours: 140»\n  - Audit trail for balance changes: 3 días. Explicitly required in the description. Fuentes: chunk 3 (BUD-2024-001): «Description: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of eve»; chunk 3 (BUD-2024-001): «Estimated hours: 140»\n  - PostgreSQL schema and migrations: 2 días. PostgreSQL is specified in the tech stack. Fuentes: chunk 3 (BUD-2024-001): «Tech stack: ruby_on_rails, postgresql, sidekiq»; chunk 3 (BUD-2024-001): «Estimated hours: 140»\n  - Sidekiq background job processing: 1 días. Sidekiq is in the tech stack; background jobs required for daily jobs. Fuentes: chunk 3 (BUD-2024-001): «Tech stack: ruby_on_rails, postgresql, sidekiq»; chunk 3 (BUD-2024-001): «Estimated hours: 140»\nMódulo Merchant Dashboard:\n  - Transaction search UI: 3 días. Transaction search is explicitly part of the dashboard. Fuentes: chunk 12 (BUD-2024-003): «Description: Merchant-facing dashboard for transaction search, refunds and payout tracking.»; chunk 12 (BUD-2024-003): «Estimated hours: 60»\n  - Refunds workflow UI: 2 días. Refunds explicitly included. Fuentes: chunk 12 (BUD-2024-003): «Description: Merchant-facing dashboard for transaction search, refunds and payout tracking.»; chunk 12 (BUD-2024-003): «Estimated hours: 60»\n  - Payout tracking views: 2 días. Payout tracking explicitly included. Fuentes: chunk 12 (BUD-2024-003): «Description: Merchant-facing dashboard for transaction search, refunds and payout tracking.»; chunk 12 (BUD-2024-003): «Estimated hours: 60»\n  - React and Spring integration: 1 días. Tech stack explicitly states react and java_spring. Fuentes: chunk 12 (BUD-2024-003): «Tech stack: react, java_spring»; chunk 12 (BUD-2024-003): «Estimated hours: 60»\nMódulo Security, Performance, and Ops (Not covered by sources):\n  - PCI DSS and security hardening: sin datos suficientes (0 días). Not present in any provided source; cannot responsibly estimate without a historical analog.\n  - Infrastructure/DevOps and observability: sin datos suficientes (0 días). Absent from sources; no grounded budget to allocate.\n  - Performance/load testing for sub-100ms auth SLA: sin datos suficientes (0 días). No explicit historical budget for performance testing in the provided sources.\nSupuestos:\n  - Engineer-day conversion uses 8 hours/day with per-task integer rounding. (low)\n  - Sub-100ms authorization target leverages the cited high-throughput gateway and sub-50ms model serving with no extra budget. (medium)\n  - Technology stack differences will not materially change scope. (medium)\n  - Number of acquirer adapters is baseline only. (medium)\n  - Regulatory/compliance (e.g., PCI DSS) and SRE/DevOps are excluded from the budget. (high)",
+      "contexts": [
+        "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Settlement reconciliation\nDescription: Daily settlement file ingestion and three-way reconciliation between gateway, acquirer and ledger with exception queues.\nTech stack: java_spring, postgresql\nComplexity: medium\nEstimated hours: 120",
+        "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Payment gateway core\nDescription: High-throughput payment authorization and capture service with idempotency keys, retry semantics and pluggable acquirer adapters.\nTech stack: java_spring, kafka, postgresql\nComplexity: high\nEstimated hours: 220",
+        "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Merchant dashboard\nDescription: Merchant-facing dashboard for transaction search, refunds and payout tracking.\nTech stack: react, java_spring\nComplexity: low\nEstimated hours: 60",
+        "[Project: Real-time payments gateway with fraud detection and reconciliation]\n[Client sector: finance | Year: 2023 | Main tech: java_spring]\n\nComponent: Real-time fraud detection\nDescription: Streaming fraud scoring on the authorization path using velocity rules and a gradient-boosted model served with sub-50ms latency.\nTech stack: java_spring, kafka, redis\nComplexity: high\nEstimated hours: 200",
+        "[Project: Mobile banking API with OAuth 2.0 authentication and PSD2 compliance]\n[Client sector: finance | Year: 2024 | Main tech: ruby_on_rails]\n\nComponent: Transaction ledger service\nDescription: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of every balance change.\nTech stack: ruby_on_rails, postgresql, sidekiq\nComplexity: medium\nEstimated hours: 140"
+      ],
+      "ground_truth": "Estimación esperada (~75 días de ingeniero, confianza alta): Módulo Gateway — autorización/captura de alto throughput (~28 días, BUD-2024-003 GATE-001, 220h). Módulo Fraude — scoring en streaming (~25 días, BUD-2024-003 FRAUD-002, 200h). Módulo Conciliación — jobs diarios y cuadre (~15 días, BUD-2024-003 RECON-003, 120h). Módulo Ledger — doble entrada e idempotencia (~18 días, BUD-2024-001 TXN-003, 140h). Duración 16-22 semanas.",
+      "citation_report": {
+        "grounded_ok": [
+          {
+            "module_name": "Payment Gateway Core",
+            "task_name": "Authorization and capture service implementation",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "9",
+              "9"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Payment Gateway Core",
+            "task_name": "Idempotency key handling",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "9",
+              "9"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Payment Gateway Core",
+            "task_name": "Retry semantics and failure handling",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "9",
+              "9"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Payment Gateway Core",
+            "task_name": "Pluggable acquirer adapter framework",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "9",
+              "9"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Payment Gateway Core",
+            "task_name": "Kafka messaging integration",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "9",
+              "9"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Payment Gateway Core",
+            "task_name": "PostgreSQL schema and persistence",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "9",
+              "9"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Real-time Fraud Detection",
+            "task_name": "Authorization-path fraud scoring integration",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "10",
+              "10"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Real-time Fraud Detection",
+            "task_name": "Velocity rules engine",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "10",
+              "10"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Real-time Fraud Detection",
+            "task_name": "GBDT model serving (sub-50ms)",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "10",
+              "10"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Real-time Fraud Detection",
+            "task_name": "Kafka streaming integration",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "10",
+              "10"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Real-time Fraud Detection",
+            "task_name": "Redis-based feature cache",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "10",
+              "10"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Settlement Reconciliation",
+            "task_name": "Daily settlement file ingestion",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "11",
+              "11"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Settlement Reconciliation",
+            "task_name": "Three-way reconciliation logic",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "11",
+              "11"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Settlement Reconciliation",
+            "task_name": "Exception queues handling",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "11",
+              "11"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Settlement Reconciliation",
+            "task_name": "PostgreSQL reconciliation schemas",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "11",
+              "11"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Double-entry Ledger Service",
+            "task_name": "Double-entry ledger with idempotent writes",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3",
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Double-entry Ledger Service",
+            "task_name": "Daily reconciliation jobs",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3",
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Double-entry Ledger Service",
+            "task_name": "Audit trail for balance changes",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3",
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Double-entry Ledger Service",
+            "task_name": "PostgreSQL schema and migrations",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3",
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Double-entry Ledger Service",
+            "task_name": "Sidekiq background job processing",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "3",
+              "3"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Merchant Dashboard",
+            "task_name": "Transaction search UI",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "12",
+              "12"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Merchant Dashboard",
+            "task_name": "Refunds workflow UI",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "12",
+              "12"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Merchant Dashboard",
+            "task_name": "Payout tracking views",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "12",
+              "12"
+            ],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Merchant Dashboard",
+            "task_name": "React and Spring integration",
+            "status": "grounded_ok",
+            "cited_chunk_ids": [
+              "12",
+              "12"
+            ],
+            "invalid_chunk_ids": []
+          }
+        ],
+        "dangling_citations": [],
+        "insufficient_data": [
+          {
+            "module_name": "Security, Performance, and Ops (Not covered by sources)",
+            "task_name": "PCI DSS and security hardening",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Security, Performance, and Ops (Not covered by sources)",
+            "task_name": "Infrastructure/DevOps and observability",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          },
+          {
+            "module_name": "Security, Performance, and Ops (Not covered by sources)",
+            "task_name": "Performance/load testing for sub-100ms auth SLA",
+            "status": "insufficient_data",
+            "cited_chunk_ids": [],
+            "invalid_chunk_ids": []
+          }
+        ],
+        "integrity_violations": []
+      },
+      "estimate": {
+        "total_engineer_days": 94,
+        "modules": [
+          {
+            "name": "Payment Gateway Core",
+            "description": "High-throughput authorization and capture service with idempotency, retries, and pluggable acquirer adapters; Kafka and PostgreSQL per tech stack.",
+            "tasks": [
+              {
+                "name": "Authorization and capture service implementation",
+                "description": "Build the core high-throughput payment authorization and capture flow.",
+                "engineer_days": 8,
+                "rationale": "Portion of the cited component to implement the core authorization/capture path.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: High-throughput payment authorization and capture service with idempotency keys, retry semantics and pluggable acquirer adapters."
+                  },
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 220"
+                  }
+                ]
+              },
+              {
+                "name": "Idempotency key handling",
+                "description": "Design and implement idempotency keys across request lifecycle.",
+                "engineer_days": 4,
+                "rationale": "Explicitly called out in the component description; carved from the total hours.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: High-throughput payment authorization and capture service with idempotency keys, retry semantics and pluggable acquirer adapters."
+                  },
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 220"
+                  }
+                ]
+              },
+              {
+                "name": "Retry semantics and failure handling",
+                "description": "Implement safe retries with backoff and idempotent processing.",
+                "engineer_days": 4,
+                "rationale": "Explicitly referenced as retry semantics; part of the total.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: High-throughput payment authorization and capture service with idempotency keys, retry semantics and pluggable acquirer adapters."
+                  },
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 220"
+                  }
+                ]
+              },
+              {
+                "name": "Pluggable acquirer adapter framework",
+                "description": "Create adapter interfaces and base implementations for multiple acquirers.",
+                "engineer_days": 6,
+                "rationale": "Pluggable adapters are central in the component; allocate significant share of effort.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: High-throughput payment authorization and capture service with idempotency keys, retry semantics and pluggable acquirer adapters."
+                  },
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 220"
+                  }
+                ]
+              },
+              {
+                "name": "Kafka messaging integration",
+                "description": "Integrate Kafka for event streaming and asynchronous processing.",
+                "engineer_days": 3,
+                "rationale": "Kafka is in the tech stack, implying event-driven integration work.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Tech stack: java_spring, kafka, postgresql"
+                  },
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 220"
+                  }
+                ]
+              },
+              {
+                "name": "PostgreSQL schema and persistence",
+                "description": "Design transaction schemas and persistence for the gateway core.",
+                "engineer_days": 3,
+                "rationale": "PostgreSQL is explicitly listed in the tech stack; allocate effort to schema/persistence.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Tech stack: java_spring, kafka, postgresql"
+                  },
+                  {
+                    "chunk_id": "9",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 220"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Real-time Fraud Detection",
+            "description": "Streaming fraud scoring on the authorization path with velocity rules and a gradient-boosted model with sub-50ms serving; Kafka and Redis per tech.",
+            "tasks": [
+              {
+                "name": "Authorization-path fraud scoring integration",
+                "description": "Hook fraud scoring into the authorization path.",
+                "engineer_days": 6,
+                "rationale": "Directly tied to streaming scoring on auth path.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Streaming fraud scoring on the authorization path using velocity rules and a gradient-boosted model served with sub-50ms latency."
+                  },
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 200"
+                  }
+                ]
+              },
+              {
+                "name": "Velocity rules engine",
+                "description": "Implement and manage velocity-based rules.",
+                "engineer_days": 6,
+                "rationale": "Velocity rules are explicitly part of the feature set.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Streaming fraud scoring on the authorization path using velocity rules and a gradient-boosted model served with sub-50ms latency."
+                  },
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 200"
+                  }
+                ]
+              },
+              {
+                "name": "GBDT model serving (sub-50ms)",
+                "description": "Serve a gradient-boosted model under tight latency budgets.",
+                "engineer_days": 7,
+                "rationale": "Specifically called out as sub-50ms model serving; major share of effort.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Streaming fraud scoring on the authorization path using velocity rules and a gradient-boosted model served with sub-50ms latency."
+                  },
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 200"
+                  }
+                ]
+              },
+              {
+                "name": "Kafka streaming integration",
+                "description": "Wire Kafka topics/consumers for fraud pipelines.",
+                "engineer_days": 3,
+                "rationale": "Kafka is in the tech stack for this component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Tech stack: java_spring, kafka, redis"
+                  },
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 200"
+                  }
+                ]
+              },
+              {
+                "name": "Redis-based feature cache",
+                "description": "Use Redis for low-latency features/state used in scoring.",
+                "engineer_days": 3,
+                "rationale": "Redis is explicitly listed; allocate effort to caching/state.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Tech stack: java_spring, kafka, redis"
+                  },
+                  {
+                    "chunk_id": "10",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 200"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Settlement Reconciliation",
+            "description": "Daily settlement file ingestion and three-way reconciliation with exception queues.",
+            "tasks": [
+              {
+                "name": "Daily settlement file ingestion",
+                "description": "Parse and ingest daily settlement files from acquirers.",
+                "engineer_days": 4,
+                "rationale": "Directly tied to daily settlement ingestion.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "11",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Daily settlement file ingestion and three-way reconciliation between gateway, acquirer and ledger with exception queues."
+                  },
+                  {
+                    "chunk_id": "11",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 120"
+                  }
+                ]
+              },
+              {
+                "name": "Three-way reconciliation logic",
+                "description": "Reconcile gateway, acquirer, and ledger records.",
+                "engineer_days": 6,
+                "rationale": "Core of the component; majority share.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "11",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Daily settlement file ingestion and three-way reconciliation between gateway, acquirer and ledger with exception queues."
+                  },
+                  {
+                    "chunk_id": "11",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 120"
+                  }
+                ]
+              },
+              {
+                "name": "Exception queues handling",
+                "description": "Queue, review, and resolve reconciliation mismatches.",
+                "engineer_days": 3,
+                "rationale": "Exception queues explicitly mentioned.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "11",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Daily settlement file ingestion and three-way reconciliation between gateway, acquirer and ledger with exception queues."
+                  },
+                  {
+                    "chunk_id": "11",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 120"
+                  }
+                ]
+              },
+              {
+                "name": "PostgreSQL reconciliation schemas",
+                "description": "Design tables/indexes for reconciliation state.",
+                "engineer_days": 2,
+                "rationale": "PostgreSQL in the stack implies schema work.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "11",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Tech stack: java_spring, postgresql"
+                  },
+                  {
+                    "chunk_id": "11",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 120"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Double-entry Ledger Service",
+            "description": "Double-entry ledger with idempotent writes, daily reconciliation jobs, and full audit trail.",
+            "tasks": [
+              {
+                "name": "Double-entry ledger with idempotent writes",
+                "description": "Implement core double-entry accounts, postings, and idempotent write guarantees.",
+                "engineer_days": 8,
+                "rationale": "Directly reflects ledger core and idempotency needs.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Description: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of every balance change."
+                  },
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Daily reconciliation jobs",
+                "description": "Implement scheduled jobs for daily ledger reconciliation.",
+                "engineer_days": 4,
+                "rationale": "Explicitly included as part of the component.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Description: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of every balance change."
+                  },
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Audit trail for balance changes",
+                "description": "Maintain immutable audit log of every balance mutation.",
+                "engineer_days": 3,
+                "rationale": "Explicitly required in the description.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Description: Double-entry transaction ledger with idempotent writes, daily reconciliation jobs and an audit trail of every balance change."
+                  },
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "PostgreSQL schema and migrations",
+                "description": "Design ledger tables and write migrations.",
+                "engineer_days": 2,
+                "rationale": "PostgreSQL is specified in the tech stack.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Tech stack: ruby_on_rails, postgresql, sidekiq"
+                  },
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              },
+              {
+                "name": "Sidekiq background job processing",
+                "description": "Set up Sidekiq workers for ledger tasks.",
+                "engineer_days": 1,
+                "rationale": "Sidekiq is in the tech stack; background jobs required for daily jobs.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Tech stack: ruby_on_rails, postgresql, sidekiq"
+                  },
+                  {
+                    "chunk_id": "3",
+                    "document_id": "BUD-2024-001",
+                    "evidence": "Estimated hours: 140"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Merchant Dashboard",
+            "description": "React dashboard for merchants to search transactions, process refunds, and track payouts.",
+            "tasks": [
+              {
+                "name": "Transaction search UI",
+                "description": "Build UI to filter and search transactions.",
+                "engineer_days": 3,
+                "rationale": "Transaction search is explicitly part of the dashboard.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "12",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Merchant-facing dashboard for transaction search, refunds and payout tracking."
+                  },
+                  {
+                    "chunk_id": "12",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 60"
+                  }
+                ]
+              },
+              {
+                "name": "Refunds workflow UI",
+                "description": "Enable merchants to initiate and manage refunds.",
+                "engineer_days": 2,
+                "rationale": "Refunds explicitly included.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "12",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Merchant-facing dashboard for transaction search, refunds and payout tracking."
+                  },
+                  {
+                    "chunk_id": "12",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 60"
+                  }
+                ]
+              },
+              {
+                "name": "Payout tracking views",
+                "description": "Views and charts to track payouts.",
+                "engineer_days": 2,
+                "rationale": "Payout tracking explicitly included.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "12",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Description: Merchant-facing dashboard for transaction search, refunds and payout tracking."
+                  },
+                  {
+                    "chunk_id": "12",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 60"
+                  }
+                ]
+              },
+              {
+                "name": "React and Spring integration",
+                "description": "Integrate React front-end with Spring back-end APIs.",
+                "engineer_days": 1,
+                "rationale": "Tech stack explicitly states react and java_spring.",
+                "grounded": true,
+                "sources": [
+                  {
+                    "chunk_id": "12",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Tech stack: react, java_spring"
+                  },
+                  {
+                    "chunk_id": "12",
+                    "document_id": "BUD-2024-003",
+                    "evidence": "Estimated hours: 60"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Security, Performance, and Ops (Not covered by sources)",
+            "description": "Important cross-cutting concerns surfaced for visibility; no estimate assigned due to missing historical analogs in provided sources.",
+            "tasks": [
+              {
+                "name": "PCI DSS and security hardening",
+                "description": "Policies, encryption, key management, and PCI DSS readiness.",
+                "engineer_days": 0,
+                "rationale": "Not present in any provided source; cannot responsibly estimate without a historical analog.",
+                "grounded": false,
+                "sources": []
+              },
+              {
+                "name": "Infrastructure/DevOps and observability",
+                "description": "CI/CD, monitoring, alerting, infrastructure as code, environments.",
+                "engineer_days": 0,
+                "rationale": "Absent from sources; no grounded budget to allocate.",
+                "grounded": false,
+                "sources": []
+              },
+              {
+                "name": "Performance/load testing for sub-100ms auth SLA",
+                "description": "Rigorous performance harness to validate end-to-end latency targets.",
+                "engineer_days": 0,
+                "rationale": "No explicit historical budget for performance testing in the provided sources.",
+                "grounded": false,
+                "sources": []
+              }
+            ]
+          }
+        ],
+        "duration_weeks": null,
+        "sources": [
+          {
+            "source_id": 9,
+            "relevance": "primary",
+            "used_for": "Mapped to Payment Gateway Core module and its task breakdown."
+          },
+          {
+            "source_id": 10,
+            "relevance": "primary",
+            "used_for": "Mapped to Real-time Fraud Detection module and tasks."
+          },
+          {
+            "source_id": 11,
+            "relevance": "primary",
+            "used_for": "Mapped to Settlement Reconciliation module and tasks."
+          },
+          {
+            "source_id": 3,
+            "relevance": "primary",
+            "used_for": "Mapped to Double-entry Ledger Service module and tasks."
+          },
+          {
+            "source_id": 12,
+            "relevance": "primary",
+            "used_for": "Mapped to Merchant Dashboard module and tasks."
+          }
+        ],
+        "assumptions": [
+          {
+            "description": "Engineer-day conversion uses 8 hours/day with per-task integer rounding.",
+            "impact": "low",
+            "rationale": "Sources provide hour totals (e.g., 220h); tasks are apportioned and rounded to integer days while staying within the component scope."
+          },
+          {
+            "description": "Sub-100ms authorization target leverages the cited high-throughput gateway and sub-50ms model serving with no extra budget.",
+            "impact": "medium",
+            "rationale": "Fraud model serving is specified at sub-50ms and gateway is high-throughput; no additional performance-hardening scope was provided in sources."
+          },
+          {
+            "description": "Technology stack differences will not materially change scope.",
+            "impact": "medium",
+            "rationale": "Ledger example uses Ruby on Rails while other components cite Java Spring; effort assumed comparable for equivalent functionality."
+          },
+          {
+            "description": "Number of acquirer adapters is baseline only.",
+            "impact": "medium",
+            "rationale": "Sources mention \"pluggable acquirer adapters\" without a count; estimate covers framework and a baseline path, not many bespoke adapters."
+          },
+          {
+            "description": "Regulatory/compliance (e.g., PCI DSS) and SRE/DevOps are excluded from the budget.",
+            "impact": "high",
+            "rationale": "No historical components provided for these areas; tasks listed as ungrounded with 0 days."
+          }
+        ],
+        "confidence": "medium",
+        "reasoning": "The brief closely matches a prior finance project with the same major components (gateway core, real-time fraud, reconciliation, double-entry ledger, merchant dashboard). We apportioned the historical hour budgets per component into concrete tasks and converted to engineer-days at 8h/day, rounding to integers. Each grounded task cites verbatim evidence (component description, tech stack, and estimated hours) from the provided sources. Differences in implementation stack (e.g., Rails for ledger) and unknown scale introduce some variance, so confidence is medium rather than high.",
+        "insufficient_context_explanation": null
+      },
+      "chunks_retrieved": 5,
+      "ragas": {
+        "faithfulness": 0.7272727272727273,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.9166666666361111,
+        "context_recall": 0.8
+      }
+    }
+  ]
+}

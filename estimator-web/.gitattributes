@@ -1,0 +1,14 @@
+# See https://git-scm.com/docs/gitattributes for more about git attribute files.
+
+# Force LF line endings for scripts that will run inside Linux containers.
+# Without this, cloning on Windows produces CRLF binstubs that fail with
+# "/usr/bin/env: 'ruby\r': No such file or directory".
+bin/*       text eol=lf
+
+# Mark the database schema as having been generated.
+db/schema.rb linguist-generated
+
+# Mark any vendored files as having been vendored.
+vendor/* linguist-vendored
+config/credentials/*.yml.enc diff=rails_credentials
+config/credentials.yml.enc diff=rails_credentials
