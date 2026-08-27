@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-08-27T15:58:38.058709+00:00",
+  "base_url": "http://localhost:8000",
+  "golden_set": "C:\\ProyectosCurso\\ai-engineering\\ai-service\\eval\\golden_set.json",
+  "within_range_rate": 0.0,
+  "mean_absolute_error": 73333.33333333333,
+  "mean_absolute_error_by_unit": {
+    "eur": 73333.33333333333
+  },
+  "abstention_correct": true,
+  "mean_latency_ms": 25161.766666666666,
+  "n_passed": 1,
+  "n_failed": 5,
+  "n_skipped": 0,
+  "cases": [
+    {
+      "id": "case-001",
+      "type": "estimation",
+      "passed": false,
+      "predicted": 0.0,
+      "expected": 45000,
+      "abs_error": 45000.0,
+      "status": 200,
+      "acceptable_range": [
+        15000.0,
+        80000.0
+      ],
+      "latency_ms": 8165.7,
+      "endpoint": "cag",
+      "unit": "eur",
+      "prompt_tokens": 1967,
+      "completion_tokens": 95,
+      "estimated_cost_usd": 0.000352
+    },
+    {
+      "id": "case-002",
+      "type": "estimation",
+      "passed": false,
+      "predicted": null,
+      "expected": 70000,
+      "abs_error": null,
+      "status": 502,
+      "error": "non_success_status",
+      "error_detail": "Upstream LLM call failed",
+      "latency_ms": 25074.3,
+      "endpoint": "cag",
+      "unit": "eur",
+      "prompt_tokens": 101529,
+      "completion_tokens": 6372,
+      "estimated_cost_usd": 0.004983
+    },
+    {
+      "id": "case-003",
+      "type": "estimation",
+      "passed": false,
+      "predicted": 0.0,
+      "expected": 25000,
+      "abs_error": 25000.0,
+      "status": 200,
+      "acceptable_range": [
+        10000.0,
+        45000.0
+      ],
+      "latency_ms": 2906.5,
+      "endpoint": "cag",
+      "unit": "eur",
+      "prompt_tokens": 1971,
+      "completion_tokens": 89,
+      "estimated_cost_usd": 0.000215
+    },
+    {
+      "id": "case-004",
+      "type": "estimation",
+      "passed": false,
+      "predicted": 0.0,
+      "expected": 150000,
+      "abs_error": 150000.0,
+      "status": 200,
+      "acceptable_range": [
+        60000.0,
+        250000.0
+      ],
+      "latency_ms": 2458.0,
+      "endpoint": "cag",
+      "unit": "eur",
+      "prompt_tokens": 1977,
+      "completion_tokens": 87,
+      "estimated_cost_usd": 0.000349
+    },
+    {
+      "id": "case-005",
+      "type": "abstention",
+      "passed": true,
+      "predicted": 0.0,
+      "expected": null,
+      "abs_error": null,
+      "status": 200,
+      "latency_ms": 2446.5,
+      "endpoint": "cag",
+      "unit": "eur",
+      "prompt_tokens": 1950,
+      "completion_tokens": 86,
+      "estimated_cost_usd": 0.000344
+    },
+    {
+      "id": "case-006",
+      "type": "estimation",
+      "passed": false,
+      "predicted": null,
+      "expected": 60,
+      "abs_error": null,
+      "status": 502,
+      "error": "non_success_status",
+      "error_detail": "Failed to produce an estimate.",
+      "latency_ms": 109919.6,
+      "endpoint": "from-transcript",
+      "unit": "engineer_days",
+      "prompt_tokens": 450,
+      "completion_tokens": 1135,
+      "estimated_cost_usd": 0.002383
+    }
+  ]
+}

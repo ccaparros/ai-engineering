@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>Golden set · informe</title>
+  <style>
+    :root { --bg:#0f1419; --card:#1a2332; --ink:#e7ecf3; --muted:#8b9bb4;
+             --ok:#3dd68c; --err:#ff6b6b; --skip:#8b9bb4; --line:#2a3548; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif;
+           background:var(--bg); color:var(--ink); }
+    header { padding:1.5rem 2rem 0.5rem; }
+    h1 { margin:0; font-size:1.4rem; }
+    header p { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+             gap:1rem; padding:1rem 2rem; }
+    .card { background:var(--card); border:1px solid var(--line);
+            border-radius:12px; padding:1.1rem 1.2rem; }
+    .label { color:var(--muted); font-size:0.75rem; text-transform:uppercase; }
+    .value { font-size:1.7rem; font-weight:650; margin-top:0.3rem; }
+    table { width:calc(100% - 4rem); margin:0 2rem 2rem; border-collapse:collapse; }
+    th,td { text-align:left; padding:0.5rem 0.6rem; border-bottom:1px solid var(--line);
+            font-size:0.85rem; }
+    th { color:var(--muted); font-weight:500; }
+    .ok { color:var(--ok); } .err { color:var(--err); } .skip { color:var(--skip); }
+    footer { color:var(--muted); padding:0 2rem 2rem; font-size:0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Informe del golden set</h1>
+    <p>2026-08-27T15:58:38.058709+00:00 · http://localhost:8000</p>
+  </header>
+  <section class="grid">
+    <article class="card">
+      <div class="label">Within-range rate</div>
+      <div class="value">0%</div>
+    </article>
+    <article class="card">
+      <div class="label">MAE</div>
+      <div class="value">73333.3</div>
+    </article>
+    <article class="card">
+      <div class="label">Abstención correcta</div>
+      <div class="value">sí</div>
+    </article>
+    <article class="card">
+      <div class="label">Latencia media</div>
+      <div class="value">25162 ms</div>
+    </article>
+    <article class="card">
+      <div class="label">Latencia p95</div>
+      <div class="value">109920 ms</div>
+    </article>
+    <article class="card">
+      <div class="label">Coste medio / petición</div>
+      <div class="value">$0.0014</div>
+    </article>
+    <article class="card">
+      <div class="label">Casos fallidos</div>
+      <div class="value">83%</div>
+    </article>
+  </section>
+  <table>
+    <thead>
+      <tr>
+        <th>Caso</th><th>Tipo</th><th>Pass</th><th>Predicho</th>
+        <th>Esperado</th><th>Error abs.</th><th>Latencia</th><th>Coste USD</th>
+      </tr>
+    </thead>
+    <tbody><tr><td><code>case-001</code></td><td>estimation</td><td class='err'>FAIL</td><td>0.0000</td><td>45000</td><td>45000.0</td><td>8165.7</td><td>0.0004</td></tr>
+<tr><td><code>case-002</code></td><td>estimation</td><td class='err'>FAIL</td><td>—</td><td>70000</td><td>—</td><td>25074.3</td><td>0.0050</td></tr>
+<tr><td><code>case-003</code></td><td>estimation</td><td class='err'>FAIL</td><td>0.0000</td><td>25000</td><td>25000.0</td><td>2906.5</td><td>0.0002</td></tr>
+<tr><td><code>case-004</code></td><td>estimation</td><td class='err'>FAIL</td><td>0.0000</td><td>150000</td><td>150000.0</td><td>2458.0</td><td>0.0003</td></tr>
+<tr><td><code>case-005</code></td><td>abstention</td><td class='ok'>ok</td><td>0.0000</td><td>—</td><td>—</td><td>2446.5</td><td>0.0003</td></tr>
+<tr><td><code>case-006</code></td><td>estimation</td><td class='err'>FAIL</td><td>—</td><td>60</td><td>—</td><td>109919.6</td><td>0.0024</td></tr></tbody>
+  </table>
+  <footer>
+    Laboratorio (harness). Las constantes vitales de producción están en
+    <code>GET /api/v1/metrics/dashboard</code>.
+  </footer>
+</body>
+</html>
